@@ -12,7 +12,7 @@ Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds ench
 
 **Rituals are a gamble, not a shop.** Success depends on village level, how many times the ritual is reworked, and the weather — each biome's weather can be *affine* or *feared* by the ritual. Failure still consumes your materials.
 
-**Break the vanilla ceiling.** Ritual breakthroughs and Limit Break knowledge push enchantments past level V. Anything above the vanilla cap is marked `超越！` (Transcendence) on the item it lives on.
+**Break the vanilla ceiling.** Ritual breakthroughs and Limit Break knowledge push enchantments past level V. Anything above the vanilla cap is marked `Transcendence!` on the item it lives on.
 
 **Material equivalence.** Commission materials can list alternatives (`A×n/B×m`) — either group is accepted, and the count is weight-equalized, so a bulk cheap material can stand in for a rare one.
 
