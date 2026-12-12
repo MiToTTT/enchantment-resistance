@@ -22,22 +22,22 @@
 
 截图建议尺寸 1920×1080 或 1280×720，Modrinth 会自己压。
 
-## 版本级（Create version，0.4.1）
+## 版本级（Create version，0.5.5）
 
 | 字段 | 填什么 |
 | --- | --- |
-| Name | `0.4.1` |
-| Version number | `0.4.1` |
-| Release channel | `Beta`（玩法还在改；稳定后再转 Release） |
+| Name | `0.5.5` |
+| Version number | `0.5.5` |
+| Release channel | `Release`（功能完整、26.3 上验证过；之后大改再开 Beta） |
 | Loaders | `Fabric` |
 | Game versions | `26.3` |
 | Dependencies | `Fabric API`（required）；`Fabric Loader` 由加载器字段表达 |
-| Changelog | [changelog-0.4.1.md](changelog-0.4.1.md) |
+| Changelog | [changelog-0.5.5.md](changelog-0.5.5.md) |
 
 上传文件：
 
-- 主文件：`Mods\Enchantment Resistance\build\libs\enchantment_resistance-0.4.1.jar`
-- 附加文件：`enchantment_resistance-0.4.1-sources.jar`（Modrinth 允许在同一版本挂多个文件，标记为非主文件）
+- 主文件：`Mods\Enchantment Resistance\build\libs\enchantment_resistance-0.5.5.jar`
+- 附加文件：`enchantment_resistance-0.5.5-sources.jar`（Modrinth 允许在同一版本挂多个文件，标记为非主文件）
 
 ## 发布前最后检查
 
@@ -54,8 +54,8 @@
 ```
 docs\modrinth\description.md        英文正文（Markdown）
 docs\modrinth\description.zh.md     中文正文（Markdown）
-docs\modrinth\changelog-0.4.1.md    版本更新日志
+docs\modrinth\changelog-0.5.5.md    版本更新日志
 docs\modrinth\icon-512.png          512×512 图标
-build\libs\enchantment_resistance-0.4.1.jar          主文件
-build\libs\enchantment_resistance-0.4.1-sources.jar  附加文件
+build\libs\enchantment_resistance-0.5.5.jar          主文件
+build\libs\enchantment_resistance-0.5.5-sources.jar  附加文件
 ```

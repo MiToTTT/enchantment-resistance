@@ -1,4 +1,4 @@
-Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds enchanting as a slow, knowledge-driven process: you collect esoteric books, build libraries, take on village commissions, and run rituals — instead of camping an enchanting table.
+Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds enchanting as a slow, knowledge-driven process: you collect esoteric books, build libraries, take on village commissions, and run rituals — instead of camping a librarian.
 
 ## How it plays
 

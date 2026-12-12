@@ -1,0 +1,25 @@
+# 0.5.5
+
+## Fixes
+
+- English commission products no longer glue the enchantment name and level together (`ProtectionIVEnchanted Book` → `Protection IV Enchanted Book`).
+- Shorter English status lines on the commission board, so they stop getting cut mid-word.
+
+## Since 0.4.x (first Minecraft 26.3 build)
+
+- Fixed every enchanting table button doing nothing on 26.3 — the left mouse button is `1` under `InputConstants`; the screen was checking for `0`.
+- Restored the `Limit Break` and `Transcendence!` item tooltips. 26.3 no longer auto-collects `TooltipProvider` components, so they are added through Fabric's `ItemTooltipCallback`.
+- Full English localization: commission board, enchanting table, lectern messages, ritual results, weather, guidebook.
+- The guidebook is now bilingual and follows the client language.
+- The crafting page shows the site's error rate; above 24 no `+1` or breakthrough rolls happen at all.
+- `+1` and breakthrough words only apply to leveled enchantments (no more pointless `Silk Touch +1`).
+- Debug commands for testing and screenshots: `/enchantmentresistance debug gear|book|days`.
+
+## Requirements
+
+- Minecraft 26.3
+- Fabric Loader 0.20.1+
+- Fabric API 0.169.0+26.3
+- Java 25
+
+> 0.4.x and earlier supported Minecraft 26.2 (final 26.2 build: 0.3.3).
