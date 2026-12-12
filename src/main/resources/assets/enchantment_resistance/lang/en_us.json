@@ -41,7 +41,7 @@
   "item.enchantment_resistance.knowledge_book_extremecold.desc": "Winter Book · Snow Walker",
   "item.enchantment_resistance.knowledge_book.boost": "%s Level +1",
   "item.enchantment_resistance.knowledge_book.breakthrough": "Limit Break: %s",
-  "tooltip.enchantment_resistance.transcendence": "Transcendence! %s",
+  "tooltip.enchantment_resistance.transcendence": "Transcendence!",
   "tooltip.enchantment_resistance.break": "Limit Break",
   "block.enchantment_resistance.knowledge_bookshelf": "Knowledge Bookshelf",
   "item.enchantment_resistance.knowledge_bookshelf": "Knowledge Bookshelf",

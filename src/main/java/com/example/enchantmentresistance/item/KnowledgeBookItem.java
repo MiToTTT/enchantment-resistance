@@ -64,7 +64,7 @@ public class KnowledgeBookItem extends Item {
         }
         for (KnowledgeData.Breakthrough breakthrough : data.breakthroughs()) {
             tooltip.accept(Component.translatable("item.enchantment_resistance.knowledge_book.breakthrough",
-                            Transcendence.name(context, breakthrough.enchantment()))
+                            Transcendence.name(context, breakthrough.enchantment()).getString())
                     .withStyle(ChatFormatting.BLUE));
         }
     }

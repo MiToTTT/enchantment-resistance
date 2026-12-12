@@ -41,7 +41,7 @@
   "item.enchantment_resistance.knowledge_book_extremecold.desc": "寒冬之书·雪行",
   "item.enchantment_resistance.knowledge_book.boost": "%s 等级 +1",
   "item.enchantment_resistance.knowledge_book.breakthrough": "突破：%s",
-  "tooltip.enchantment_resistance.transcendence": "超越！%s",
+  "tooltip.enchantment_resistance.transcendence": "超越！",
   "tooltip.enchantment_resistance.break": "突破",
   "block.enchantment_resistance.knowledge_bookshelf": "智识书架",
   "item.enchantment_resistance.knowledge_bookshelf": "智识书架",
