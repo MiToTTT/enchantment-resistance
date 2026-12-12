@@ -346,7 +346,8 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
                 "EnchantTableScreen.mouseClicked button={} gameMode={} x={} y={} left={} top={}",
                 event.button(), this.minecraft != null && this.minecraft.gameMode != null,
                 event.x(), event.y(), this.leftPos, this.topPos);
-        if (event.button() == 0 && this.minecraft != null && this.minecraft.gameMode != null) {
+        // 26.3 起鼠标键码改用 InputConstants：左键 = 1（不再是 GLFW 的 0）
+        if (event.button() == 1 && this.minecraft != null && this.minecraft.gameMode != null) {
             double mouseX = event.x();
             double mouseY = event.y();
             // 右上角的制书/附魔切换
