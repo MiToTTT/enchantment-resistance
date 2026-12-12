@@ -10,6 +10,7 @@ import com.example.enchantmentresistance.net.EnchantPlanPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.util.Prediction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -386,8 +387,16 @@ public class EnchantTableMenu extends AbstractContainerMenu {
         }
         if (id == BUTTON_TOGGLE_CRAFT) {
             // 生产不可打断：生产中不许切页；产物没拿走之前也不许
-            if (this.productionActive()
-                    || !this.container.getItem(CRAFT_OUTPUT).isEmpty()) {
+            if (this.productionActive()) {
+                if (player instanceof ServerPlayer server) {
+                    server.sendOverlayMessage(Component.translatable("gui.enchantment_resistance.enchant.craft_busy"));
+                }
+                return false;
+            }
+            if (!this.container.getItem(CRAFT_OUTPUT).isEmpty()) {
+                if (player instanceof ServerPlayer server) {
+                    server.sendOverlayMessage(Component.translatable("gui.enchantment_resistance.enchant.craft_take_output"));
+                }
                 return false;
             }
             boolean next = !this.craftMode();
