@@ -175,6 +175,13 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
                     : 0xFFFFAA00;
             extractor.fill(px, py, px + filled, py + 8, barColor);
         }
+
+        // 场地错误率：>24 时好词条（+1 / 突破）不再判定
+        int rate = this.menu.errorRate();
+        boolean bad = rate > 24;
+        extractor.text(this.font,
+                Component.translatable("gui.enchantment_resistance.enchant.error_rate", rate),
+                x + 12, y + 68, bad ? 0xFFB03030 : 0xFF9A9AA4, false);
     }
 
     /** 右上角的「制书 / 附魔」切换按钮。 */

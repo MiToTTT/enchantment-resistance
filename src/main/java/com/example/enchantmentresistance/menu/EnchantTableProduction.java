@@ -17,6 +17,9 @@ public interface EnchantTableProduction extends ForcedChunkOwner {
     /** 产物对应的书 id（工作台条目），没有就是空串。 */
     String enchantmentResistance$productKey();
 
+    /** Current error rate of the crafting site (0-96). */
+    int enchantmentResistance$errorRate();
+
     void enchantmentResistance$start(ServerLevel level, BlockPos pos, String productKey, int totalTicks);
 
     /** 方块实体被移除时结束生产并释放本任务持有的区块租约。 */

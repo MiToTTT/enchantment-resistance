@@ -143,6 +143,11 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
     }
 
     @Override
+    public int enchantmentResistance$errorRate() {
+        return this.enchantmentResistance$errorRate;
+    }
+
+    @Override
     public void enchantmentResistance$start(ServerLevel level, BlockPos pos, String productKey, int totalTicks) {
         this.enchantmentResistance$product = productKey;
         this.enchantmentResistance$ticks = 0;

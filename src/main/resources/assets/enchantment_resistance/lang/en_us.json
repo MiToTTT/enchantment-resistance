@@ -186,5 +186,6 @@
   "gui.enchantment_resistance.ritual.need_count": " requires %s",
   "gui.enchantment_resistance.ritual.book": "Book",
   "gui.enchantment_resistance.enchant.craft_busy": "Cannot switch pages while a book is being produced",
-  "gui.enchantment_resistance.enchant.craft_take_output": "Take the finished book out first"
+  "gui.enchantment_resistance.enchant.craft_take_output": "Take the finished book out first",
+  "gui.enchantment_resistance.enchant.error_rate": "Site error rate %s / 96"
 }

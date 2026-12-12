@@ -186,5 +186,6 @@
   "gui.enchantment_resistance.ritual.need_count": " 需要 %s",
   "gui.enchantment_resistance.ritual.book": "书",
   "gui.enchantment_resistance.enchant.craft_busy": "制书进行中，暂时不能切页",
-  "gui.enchantment_resistance.enchant.craft_take_output": "先把制好的书取走"
+  "gui.enchantment_resistance.enchant.craft_take_output": "先把制好的书取走",
+  "gui.enchantment_resistance.enchant.error_rate": "场地错误率 %s / 96"
 }

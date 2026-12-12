@@ -57,6 +57,7 @@ public class EnchantTableMenu extends AbstractContainerMenu {
     public static final int DATA_PROGRESS = 3;
     public static final int DATA_PRODUCING = 4;
     public static final int DATA_KNOWLEDGE_TIER = 5;
+    public static final int DATA_ERROR_RATE = 6;
 
     /** 菜单按钮 id：切换附魔 / 制书页。 */
     public static final int BUTTON_TOGGLE_CRAFT = 30;
@@ -100,7 +101,7 @@ public class EnchantTableMenu extends AbstractContainerMenu {
                 .orElse(null);
         this.persistent = storage != null;
         this.container = storage != null ? storage : new SimpleContainer(CONTAINER_SIZE);
-        this.data = new SimpleContainerData(6);
+        this.data = new SimpleContainerData(7);
         this.owner = playerInventory.player;
         container.startOpen(playerInventory.player);
 
@@ -226,6 +227,11 @@ public class EnchantTableMenu extends AbstractContainerMenu {
         return this.data.get(DATA_PROGRESS);
     }
 
+    /** 当前制书场地的错误率（0-96，>24 时不再出好词条）。 */
+    public int errorRate() {
+        return this.data.get(DATA_ERROR_RATE);
+    }
+
     /** 是不是正在生产。 */
     public boolean producing() {
         return this.data.get(DATA_PRODUCING) != 0;
@@ -295,6 +301,10 @@ public class EnchantTableMenu extends AbstractContainerMenu {
                 int tier = knowledgeTier(level, pos);
                 if (tier != this.data.get(DATA_KNOWLEDGE_TIER)) {
                     this.data.set(DATA_KNOWLEDGE_TIER, tier);
+                }
+                if (this.production != null
+                        && this.data.get(DATA_ERROR_RATE) != this.production.enchantmentResistance$errorRate()) {
+                    this.data.set(DATA_ERROR_RATE, this.production.enchantmentResistance$errorRate());
                 }
             });
             if (this.owner instanceof ServerPlayer serverPlayer) {
