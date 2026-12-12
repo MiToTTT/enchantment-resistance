@@ -34,7 +34,7 @@ Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds ench
 | Loader | Fabric Loader 0.20.1+ |
 | API | Fabric API 0.169.0+26.3 |
 | Java | 25 |
-| Side | Client and server |
+| Side | Both sides required |
 
 ## License
 
