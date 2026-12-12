@@ -1,0 +1,17 @@
+{
+  "values": [
+    "enchantment_resistance:knowledge_book_ocean",
+    "enchantment_resistance:knowledge_book_forest",
+    "enchantment_resistance:knowledge_book_winter",
+    "enchantment_resistance:knowledge_book_desert",
+    "enchantment_resistance:knowledge_book_badlands",
+    "enchantment_resistance:knowledge_book_nether",
+    "enchantment_resistance:knowledge_book_end",
+    "enchantment_resistance:knowledge_book_cave",
+    "enchantment_resistance:knowledge_book_swamp",
+    "enchantment_resistance:knowledge_book_otherworld",
+    "enchantment_resistance:knowledge_book_deepsea",
+    "enchantment_resistance:knowledge_book_jungle",
+    "enchantment_resistance:knowledge_book_extremecold"
+  ]
+}

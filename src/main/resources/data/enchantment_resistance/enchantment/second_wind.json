@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 8,
+  "description": {
+    "translate": "enchantment.enchantment_resistance.second_wind"
+  },
+  "max_cost": {
+    "base": 10,
+    "per_level_above_first": 5
+  },
+  "max_level": 5,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 5
+  },
+  "slots": [
+    "armor",
+    "hand"
+  ],
+  "supported_items": "#minecraft:enchantable/durability",
+  "weight": 1,
+  "exclusive_set": "minecraft:mending"
+}

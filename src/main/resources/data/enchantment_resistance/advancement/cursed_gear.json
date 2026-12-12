@@ -1,0 +1,22 @@
+{
+  "parent": "enchantment_resistance:first_book",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanting_table"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.cursed_gear.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.cursed_gear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

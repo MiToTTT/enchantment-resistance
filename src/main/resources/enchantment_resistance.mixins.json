@@ -1,0 +1,33 @@
+{
+	"required": true,
+	"package": "com.example.enchantmentresistance.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"LivingEntityMixin",
+		"ItemStackMixin",
+		"PlayerMixin",
+		"VietCongMixin",
+		"VisibilityMixin",
+		"SnowWalkMixin",
+		"AnvilMenuMixin",
+		"EnchantmentMixin",
+		"PiercingWeaponMixin",
+		"LecternBlockEntityMixin",
+		"LecternTickerMixin",
+		"LecternMenuMixin",
+		"AbstractContainerMenuAccessor",
+		"EnchantingTableBlockMixin",
+		"EnchantingTableBlockEntityMixin",
+		"EnchantingTableTickerMixin",
+		"BlockBreakMixin",
+		"BlockEntityMixin",
+		"WanderingTraderMixin",
+		"VillagerTradeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

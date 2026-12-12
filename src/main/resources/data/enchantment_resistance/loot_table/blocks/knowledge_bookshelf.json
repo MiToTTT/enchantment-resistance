@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "enchantment_resistance:knowledge_bookshelf" }
+      ],
+      "conditions": [
+        { "condition": { "type": "minecraft:survives_explosion" } }
+      ]
+    }
+  ]
+}

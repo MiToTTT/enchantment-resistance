@@ -1,0 +1,29 @@
+{
+  "parent": "enchantment_resistance:first_book",
+  "display": {
+    "icon": {
+      "id": "enchantment_resistance:knowledge_bookshelf"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.first_bookshelf.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.first_bookshelf.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "enchantment_resistance:knowledge_bookshelf"
+          }
+        ]
+      }
+    }
+  }
+}

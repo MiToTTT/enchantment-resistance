@@ -1,0 +1,22 @@
+{
+  "parent": "enchantment_resistance:first_ritual",
+  "display": {
+    "icon": {
+      "id": "minecraft:leather_chestplate"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.second_wind.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.second_wind.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

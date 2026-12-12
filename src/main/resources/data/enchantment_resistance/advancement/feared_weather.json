@@ -1,0 +1,22 @@
+{
+  "parent": "enchantment_resistance:first_ritual",
+  "display": {
+    "icon": {
+      "id": "minecraft:lightning_rod"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.feared_weather.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.feared_weather.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

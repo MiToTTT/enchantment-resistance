@@ -1,0 +1,394 @@
+package com.example.enchantmentresistance;
+
+import com.example.enchantmentresistance.enchant.ModComponents;
+import com.example.enchantmentresistance.item.CreativeTabEntries;
+import com.example.enchantmentresistance.item.KnowledgeBooks;
+import net.fabricmc.api.ModInitializer;
+
+import net.minecraft.util.Prediction;
+import net.minecraft.resources.Identifier;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class EnchantmentResistance implements ModInitializer {
+	public static final String MOD_ID = "enchantment_resistance";
+
+	// This logger is used to write text to the console and the log file.
+	// It is considered best practice to use your mod id as the logger's name.
+	// That way, it's clear which mod wrote info, warnings, and errors.
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	/** 越共的隐身效果（独立于原版隐身药水）。 */
+	public static final net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> VIET_CONG_EFFECT =
+			net.minecraft.core.Registry.registerForHolder(
+					net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT,
+					EnchantmentResistance.id("viet_cong_invisibility"),
+					new com.example.enchantmentresistance.effect.VietCongEffect());
+
+	@Override
+	public void onInitialize() {
+		// This code runs as soon as Minecraft is in a mod-load-ready state.
+		// However, some things (like resources) may still be uninitialized.
+		// Proceed with mild caution.
+
+		LOGGER.info("Enchantment Resistance initialized.");
+		KnowledgeBooks.register();
+		com.example.enchantmentresistance.item.GeologyItems.register();
+		ModComponents.register();
+		CreativeTabEntries.register();
+		com.example.enchantmentresistance.menu.ModMenus.register();
+		com.example.enchantmentresistance.wild.WildLoot.register();
+		com.example.enchantmentresistance.block.KnowledgeBookshelfBlock.register();
+
+		// 委托板：建立图书馆（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.RegisterLibraryPayload.TYPE,
+						com.example.enchantmentresistance.net.RegisterLibraryPayload.CODEC);
+
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.OpenLecternPayload.TYPE,
+						com.example.enchantmentresistance.net.OpenLecternPayload.CODEC);
+
+		// 第一次进游戏塞一本向导书；也给玩家一条“把书放上讲台”的线索。
+		// 用玩家 tag 记“已经发过”，不再依赖进度（根进度已删）。
+		net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents.JOIN.register(player -> {
+			if (player.entityTags().contains("enchantment_resistance_guide_given")) {
+				return;
+			}
+			player.getInventory().placeItemBackInInventory(GuideBook.create(), Prediction.SERVER_ONLY);
+			player.addTag("enchantment_resistance_guide_given");
+		});
+
+		net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register(
+				(dispatcher, registryAccess, environment) ->
+						dispatcher.register(net.minecraft.commands.Commands.literal("enchantmentresistance")
+								.requires(net.minecraft.commands.Commands.hasPermission(
+										net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+								.then(net.minecraft.commands.Commands.literal("advance")
+										.executes(context -> {
+											var player = context.getSource().getPlayerOrException();
+											var server = player.level();
+											int chunkX = player.blockPosition().getX() >> 4;
+											int chunkZ = player.blockPosition().getZ() >> 4;
+											com.example.enchantmentresistance.ritual.LecternLibrary lectern = null;
+											net.minecraft.core.BlockPos lecternPos = null;
+											com.example.enchantmentresistance.menu.EnchantTableProduction table = null;
+											net.minecraft.core.BlockPos tablePos = null;
+											double lecternBest = Double.MAX_VALUE;
+											double tableBest = Double.MAX_VALUE;
+											for (int cx = -1; cx <= 1; cx++) {
+												for (int cz = -1; cz <= 1; cz++) {
+													var chunk = server.getChunk(chunkX + cx, chunkZ + cz);
+													for (var be : chunk.getBlockEntities().values()) {
+														double distance = be.getBlockPos().distSqr(player.blockPosition());
+														if (be instanceof com.example.enchantmentresistance.ritual.LecternLibrary library
+																&& library.enchantmentResistance$registered() && distance < lecternBest) {
+															lecternBest = distance;
+															lectern = library;
+															lecternPos = be.getBlockPos();
+														}
+														if (be instanceof com.example.enchantmentresistance.menu.EnchantTableProduction production
+																&& production.enchantmentResistance$producing() && distance < tableBest) {
+															tableBest = distance;
+															table = production;
+															tablePos = be.getBlockPos();
+														}
+													}
+												}
+											}
+											if (lectern == null && table == null) {
+												context.getSource().sendFailure(net.minecraft.network.chat.Component
+														.literal("16 格内没有可推进的讲台或附魔台"));
+												return 0;
+											}
+											if (lectern != null) {
+												lectern.enchantmentResistance$resolveNow(server, lecternPos);
+											}
+											if (table != null) {
+												table.enchantmentResistance$finishNow();
+											}
+											boolean hasLectern = lectern != null;
+											boolean hasTable = table != null;
+											context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
+													.literal("已推进：讲台委托 " + (hasLectern ? "是" : "无")
+															+ "，制书 " + (hasTable ? "是" : "无")), false);
+											return 1;
+										}))
+								.then(net.minecraft.commands.Commands.literal("knowledge")
+										.then(net.minecraft.commands.Commands.argument("level",
+														com.mojang.brigadier.arguments.IntegerArgumentType
+																.integer(1, 5))
+												.executes(context -> {
+													var player = context.getSource().getPlayerOrException();
+													var server = player.level();
+													int target = com.mojang.brigadier.arguments
+															.IntegerArgumentType.getInteger(context, "level");
+													com.example.enchantmentresistance.ritual.LecternLibrary nearest = null;
+													net.minecraft.core.BlockPos nearestPos = null;
+													double best = Double.MAX_VALUE;
+													int chunkX = player.blockPosition().getX() >> 4;
+													int chunkZ = player.blockPosition().getZ() >> 4;
+													for (int cx = -1; cx <= 1; cx++) {
+														for (int cz = -1; cz <= 1; cz++) {
+															var chunk = server.getChunk(chunkX + cx, chunkZ + cz);
+															for (var be : chunk.getBlockEntities().values()) {
+																if (!(be instanceof com.example.enchantmentresistance.ritual.LecternLibrary library)
+																		|| !library.enchantmentResistance$registered()) {
+																	continue;
+																}
+																double distance = be.getBlockPos().distSqr(player.blockPosition());
+																if (distance < best) {
+																	best = distance;
+																	nearest = library;
+																	nearestPos = be.getBlockPos();
+																}
+															}
+														}
+													}
+													if (nearest == null) {
+														context.getSource().sendFailure(net.minecraft.network.chat.Component
+																.literal("附近没有已注册的图书馆（16 格内）"));
+														return 0;
+													}
+													nearest.enchantmentResistance$setKnowledge(server, nearestPos, target);
+													context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
+															.literal("已把最近的图书馆设为 " + target + " 级"), false);
+													return 1;
+												})))));
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.OpenLecternPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.LecternBlockEntity lectern) {
+                            // 返回讲台阅读页时同步清除服务端页面记忆，避免下次打开又自动跳回委托板。
+                            if (lectern instanceof com.example.enchantmentresistance.ritual.LecternLibrary library) {
+                                library.enchantmentResistance$setBoardPage(false);
+                            }
+							player.openMenu(lectern);
+						}
+					});
+				});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.RegisterLibraryPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.ritual.LecternLibrary library) {
+							library.enchantmentResistance$register(server, pos);
+							if (!library.enchantmentResistance$registerFailed()) {
+								com.example.enchantmentresistance.Advancements.award(player, "first_library");
+							}
+							if (library.enchantmentResistance$registerFailed()) {
+								player.sendOverlayMessage(net.minecraft.network.chat.Component
+										.literal("附近已经有一座图书馆了"));
+							}
+						}
+					});
+				});
+
+		// 委托板：接下委托（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.AcceptCommissionPayload.TYPE,
+						com.example.enchantmentresistance.net.AcceptCommissionPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.AcceptCommissionPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.ritual.LecternBoard board) {
+							board.enchantmentResistance$accept(player, payload.row());
+						}
+					});
+				});
+
+		// 委托板：打开菜单（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.OpenBoardPayload.TYPE,
+						com.example.enchantmentresistance.net.OpenBoardPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.OpenBoardPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.menu.LecternInventory inventory) {
+							if (server.getBlockEntity(pos)
+									instanceof com.example.enchantmentresistance.ritual.LecternLibrary library) {
+								library.enchantmentResistance$setBoardPage(true);
+							}
+							player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+									(id, inv, p) -> new com.example.enchantmentresistance.menu.BoardMenu(id, inv,
+											inventory.enchantmentResistance$inventory(),
+											net.minecraft.world.inventory.ContainerLevelAccess.create(server, pos),
+											pos),
+									net.minecraft.network.chat.Component.translatable("gui.enchantment_resistance.board.title")));
+						}
+					});
+				});
+
+		// 委托板：拒绝委托（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.RejectCommissionPayload.TYPE,
+						com.example.enchantmentresistance.net.RejectCommissionPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.RejectCommissionPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.ritual.LecternBoard board) {
+							board.enchantmentResistance$reject(payload.row());
+						}
+					});
+				});
+
+		// 委托板：重做仪式记录（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.RedoRecordPayload.TYPE,
+						com.example.enchantmentresistance.net.RedoRecordPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.RedoRecordPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.ritual.LecternBoard board) {
+							board.enchantmentResistance$redo(player, payload.index());
+						}
+					});
+				});
+
+		// 委托板：记录讲台页面（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.SetLecternPagePayload.TYPE,
+						com.example.enchantmentresistance.net.SetLecternPagePayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.SetLecternPagePayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.ritual.LecternLibrary library) {
+							library.enchantmentResistance$setBoardPage(payload.boardPage());
+						}
+					});
+				});
+
+		// 附魔台实体书外观（服务端 → 客机）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay()
+				.register(com.example.enchantmentresistance.net.EnchantBookVisualPayload.TYPE,
+						com.example.enchantmentresistance.net.EnchantBookVisualPayload.CODEC);
+
+		// 附魔方案（服务端 → 客机）：方案真身在服务端的世界级管理器里，客机只收展示用的一份
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay()
+				.register(com.example.enchantmentresistance.net.EnchantPlanPayload.TYPE,
+						com.example.enchantmentresistance.net.EnchantPlanPayload.CODEC);
+
+		// 委托板：请求状态（客机 → 服务端）
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.serverboundPlay()
+				.register(com.example.enchantmentresistance.net.BoardQueryPayload.TYPE,
+						com.example.enchantmentresistance.net.BoardQueryPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay()
+				.register(com.example.enchantmentresistance.net.BoardStatePayload.TYPE,
+						com.example.enchantmentresistance.net.BoardStatePayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay()
+				.register(com.example.enchantmentresistance.net.LecternPosPayload.TYPE,
+						com.example.enchantmentresistance.net.LecternPosPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
+				com.example.enchantmentresistance.net.BoardQueryPayload.TYPE, (payload, context) -> {
+					var player = context.player();
+					context.server().execute(() -> {
+						if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+							return;
+						}
+						net.minecraft.core.BlockPos pos = payload.pos();
+						double dx = player.getX() - (pos.getX() + 0.5);
+						double dy = player.getY() - (pos.getY() + 0.5);
+						double dz = player.getZ() - (pos.getZ() + 0.5);
+						if (dx * dx + dy * dy + dz * dz > 64.0) {
+							return;
+						}
+						if (server.getBlockEntity(pos)
+								instanceof com.example.enchantmentresistance.ritual.LecternLibrary library
+								&& library instanceof com.example.enchantmentresistance.ritual.LecternBoard board) {
+							library.enchantmentResistance$tickAndSync(server, pos);
+							net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+									com.example.enchantmentresistance.net.BoardStatePayload.of(pos, library, board));
+						}
+					});
+				});
+
+		LOGGER.info("enchantment_resistance: registered {} knowledge books", KnowledgeBooks.all().size());
+	}
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+}

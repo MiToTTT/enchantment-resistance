@@ -1,0 +1,38 @@
+{
+  "anvil_cost": 8,
+  "description": {
+    "translate": "enchantment.enchantment_resistance.damage_curse"
+  },
+  "effects": {
+    "minecraft:item_damage": [
+      {
+        "effect": {
+          "type": "minecraft:add",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 1.0,
+            "per_level_above_first": 0.0
+          }
+        },
+        "requirements": {
+          "type": "minecraft:random_chance",
+          "chance": 0.5
+        }
+      }
+    ]
+  },
+  "max_cost": {
+    "base": 25,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 10,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "any"
+  ],
+  "supported_items": "#minecraft:enchantable/durability",
+  "weight": 5
+}

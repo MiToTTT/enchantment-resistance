@@ -1,0 +1,31 @@
+# Guide Book — English intro (archive)
+
+> The written book's content is a fixed component and cannot switch with the player's language,
+> so the shipped book uses the Chinese text. This English version is kept for a future localized
+> guide item/UI.
+
+We want enchanting to be something that takes some thought and time.
+
+Not just standing at the enchanting table and pulling the lever, waiting to see what you get. And definitely not locking villagers in a tiny room, swapping lecterns around until you get what you want, and calling it a day.
+
+Enchantments have been split into different vessels.
+
+Where to find them, how to get them, and what to do with them once you have — that's for you to figure out ヾ(￣▽￣)
+
+Most of them are tied to the environment. You can go looking through ruins, try your luck, or take your enchanting table to different biomes and see what you find.
+
+Of course, not every place has an answer.
+
+Some places just…don't（
+
+Villages work completely differently now.
+
+The villagers don't know a damn thing about enchanting. They might still be able to help, though. If you want, try opening a lectern.
+
+Of course, you'll need a written book or a book and quill to open one — like the one you're holding right now : )
+
+Don't want to play it? Just delete it.
+
+This was always meant to be a bit of an acquired taste, anyway.
+
+And if some modpack author adds it just to make your life miserable, please complain to them before you come after me. Thanks. (^^ゞ)

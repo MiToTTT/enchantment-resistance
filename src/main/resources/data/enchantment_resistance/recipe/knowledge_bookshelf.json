@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "KKK",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "K": "#enchantment_resistance:knowledge_books"
+  },
+  "result": {
+    "id": "enchantment_resistance:knowledge_bookshelf",
+    "count": 1
+  }
+}

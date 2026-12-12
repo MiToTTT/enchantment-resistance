@@ -1,0 +1,22 @@
+{
+  "parent": "enchantment_resistance:first_library",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanting_table"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.first_ritual.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.first_ritual.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

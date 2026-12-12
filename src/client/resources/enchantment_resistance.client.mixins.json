@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "com.example.enchantmentresistance.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientPacketListenerMixin",
+		"LecternScreenMixin",
+		"ScreenAccessor",
+		"EnchantTableRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

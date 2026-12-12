@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "enchantment_resistance:knowledge_book_ocean"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.first_book.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.first_book.description"
+    },
+    "frame": "task",
+    "background": "enchantment_resistance:gui/advancements/backgrounds/bookshelf",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#enchantment_resistance:knowledge_books"
+          }
+        ]
+      }
+    }
+  }
+}

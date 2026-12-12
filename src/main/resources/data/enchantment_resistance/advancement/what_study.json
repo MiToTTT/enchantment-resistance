@@ -1,0 +1,29 @@
+{
+  "parent": "enchantment_resistance:first_book",
+  "display": {
+    "icon": {
+      "id": "enchantment_resistance:knowledge_book_cave"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.what_study.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.what_study.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "enchantment_resistance:knowledge_book_cave"
+          }
+        ]
+      }
+    }
+  }
+}

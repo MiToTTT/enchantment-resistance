@@ -1,0 +1,22 @@
+{
+  "parent": "enchantment_resistance:first_library",
+  "display": {
+    "icon": {
+      "id": "minecraft:gunpowder"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.failed_ritual.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.failed_ritual.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

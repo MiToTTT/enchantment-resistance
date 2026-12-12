@@ -1,0 +1,46 @@
+{
+  "parent": "enchantment_resistance:first_book",
+  "display": {
+    "icon": {
+      "id": "enchantment_resistance:knowledge_book_forest"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.balanced.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.balanced.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "ocean": {
+      "trigger": "minecraft:impossible"
+    },
+    "forest": {
+      "trigger": "minecraft:impossible"
+    },
+    "winter": {
+      "trigger": "minecraft:impossible"
+    },
+    "desert": {
+      "trigger": "minecraft:impossible"
+    },
+    "badlands": {
+      "trigger": "minecraft:impossible"
+    },
+    "nether": {
+      "trigger": "minecraft:impossible"
+    },
+    "end": {
+      "trigger": "minecraft:impossible"
+    },
+    "cave": {
+      "trigger": "minecraft:impossible"
+    },
+    "swamp": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

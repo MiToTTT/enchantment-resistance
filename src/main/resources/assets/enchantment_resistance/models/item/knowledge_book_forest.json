@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "enchantment_resistance:item/knowledge_book_forest" } }

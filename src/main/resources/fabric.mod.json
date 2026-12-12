@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "enchantment_resistance",
+	"version": "${version}",
+	"name": "附魔阻力",
+	"description": "没人觉得附魔太简单了吗？",
+	"authors": [
+		"MiToTTT"
+	],
+
+	"license": "LGPL-3.0-only",
+	"icon": "assets/enchantment_resistance/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.example.enchantmentresistance.EnchantmentResistance"
+		],
+		"client": [
+			"com.example.enchantmentresistance.client.EnchantmentResistanceClient"
+		],
+		"fabric-client-gametest": [
+			"com.example.enchantmentresistance.client.gametest.EnchantScreenGameTest",
+			"com.example.enchantmentresistance.client.gametest.EnchantLiveGameTest"
+		]
+	},
+	"mixins": [
+		"enchantment_resistance.mixins.json",
+		{
+			"config": "enchantment_resistance.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

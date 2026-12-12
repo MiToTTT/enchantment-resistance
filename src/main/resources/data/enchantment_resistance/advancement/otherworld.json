@@ -1,0 +1,29 @@
+{
+  "parent": "enchantment_resistance:variant",
+  "display": {
+    "icon": {
+      "id": "enchantment_resistance:knowledge_book_otherworld"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.otherworld.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.otherworld.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "enchantment_resistance:knowledge_book_otherworld"
+          }
+        ]
+      }
+    }
+  }
+}

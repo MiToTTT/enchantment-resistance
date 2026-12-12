@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:lectern"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.first_library.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.first_library.description"
+    },
+    "frame": "task",
+    "background": "enchantment_resistance:gui/advancements/backgrounds/bookshelf",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 8,
+  "description": {
+    "translate": "enchantment.enchantment_resistance.amulet"
+  },
+  "max_cost": {
+    "base": 10,
+    "per_level_above_first": 0
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 0
+  },
+  "slots": [
+    "armor",
+    "hand"
+  ],
+  "supported_items": "#minecraft:enchantable/durability",
+  "weight": 1,
+  "exclusive_set": "minecraft:mending"
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "enchantment_resistance:first_book",
+  "display": {
+    "icon": {
+      "id": "enchantment_resistance:knowledge_book_jungle"
+    },
+    "title": {
+      "translate": "advancement.enchantment_resistance.viet_cong.title"
+    },
+    "description": {
+      "translate": "advancement.enchantment_resistance.viet_cong.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
