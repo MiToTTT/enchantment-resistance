@@ -432,7 +432,14 @@ public class EnchantmentResistance implements ModInitializer {
 		String raw = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "enchantment");
 		int max = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "max");
 		String id = raw.contains(":") ? raw : "minecraft:" + raw;
-		var base = com.example.enchantmentresistance.item.KnowledgeBooks.all().get(0);
+		var base = com.example.enchantmentresistance.item.KnowledgeBooks.all().stream()
+					.filter(item -> {
+						String key = com.example.enchantmentresistance.item.KnowledgeBooks.keyOf(
+								new net.minecraft.world.item.ItemStack(item));
+						return key != null && com.example.enchantmentresistance.item.KnowledgeBookLines.of(key).contains(id);
+					})
+					.findFirst()
+					.orElse(com.example.enchantmentresistance.item.KnowledgeBooks.all().get(0));
 		var stack = new net.minecraft.world.item.ItemStack(base);
 		stack.set(com.example.enchantmentresistance.enchant.ModComponents.KNOWLEDGE_DATA,
 				new com.example.enchantmentresistance.item.KnowledgeData(0, java.util.List.of(),

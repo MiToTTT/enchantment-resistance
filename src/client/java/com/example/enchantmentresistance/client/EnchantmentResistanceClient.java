@@ -46,5 +46,42 @@ public class EnchantmentResistanceClient implements ClientModInitializer {
 					BoardMemory.remember(payload.pos(), payload.boardPage()
 							? BoardMemory.Page.BOARD : BoardMemory.Page.READ);
 				}));
+
+		// 26.3 起 ItemStack 不再自动收集 TooltipProvider 组件，突破/超越要在这里补
+		net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register(
+				(stack, tooltipContext, flag, lines) -> {
+					if (stack.isEmpty()) {
+						return;
+					}
+					if (!com.example.enchantmentresistance.enchant.LimitBreaks.of(stack).isEmpty()) {
+						lines.add(net.minecraft.network.chat.Component
+								.translatable("tooltip.enchantment_resistance.break")
+								.withStyle(net.minecraft.ChatFormatting.BLUE));
+					}
+					com.example.enchantmentresistance.item.Transcendence transcendence = stack.getOrDefault(
+							com.example.enchantmentresistance.enchant.ModComponents.TRANSCENDENCE,
+							com.example.enchantmentresistance.item.Transcendence.EMPTY);
+					for (String id : transcendence.enchantments()) {
+						lines.add(net.minecraft.network.chat.Component.translatable(
+										"tooltip.enchantment_resistance.transcendence", enchantmentName(tooltipContext, id))
+								.withStyle(net.minecraft.ChatFormatting.BLUE));
+					}
+				});
+	}
+
+	/** 附魔注册名 → 显示名；拿不到就退回原始 id。 */
+	private static net.minecraft.network.chat.Component enchantmentName(
+			net.minecraft.world.item.Item.TooltipContext context, String id) {
+		net.minecraft.resources.Identifier identifier = net.minecraft.resources.Identifier.tryParse(id);
+		if (identifier == null) {
+			return net.minecraft.network.chat.Component.literal(id);
+		}
+		var holder = context.registries()
+				.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+				.get(net.minecraft.resources.ResourceKey.create(
+						net.minecraft.core.registries.Registries.ENCHANTMENT, identifier))
+				.orElse(null);
+		return holder == null ? net.minecraft.network.chat.Component.literal(id)
+				: holder.value().description();
 	}
 }

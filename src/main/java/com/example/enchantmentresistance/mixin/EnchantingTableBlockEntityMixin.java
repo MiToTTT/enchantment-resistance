@@ -168,7 +168,6 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
     /** 7×7 区块：主群系与中心块主群系没有共享群系 tag 的区块 +2%；下界 / 末地不产生错误知识。 */
     @Unique
     private void enchantmentResistance$scanErrorKnowledge(ServerLevel level, BlockPos pos) {
-        this.enchantmentResistance$errorRate = 0;
         this.enchantmentResistance$errorLevel = 0;
         if (level.dimension().equals(Level.NETHER) || level.dimension().equals(Level.END)) {
             return;
@@ -280,7 +279,6 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
                 this.enchantmentResistance$product = "";
                 this.enchantmentResistance$ticks = 0;
                 this.enchantmentResistance$total = 0;
-                this.enchantmentResistance$errorRate = 0;
                 this.enchantmentResistance$errorLevel = 0;
                 this.enchantmentResistance$accelerationRemainder = 0;
                 this.enchantmentResistance$releaseForcedChunk(level, pos);
@@ -309,7 +307,6 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
                     this.enchantmentResistance$product = "";
                     this.enchantmentResistance$ticks = 0;
                     this.enchantmentResistance$total = 0;
-                    this.enchantmentResistance$errorRate = 0;
                     this.enchantmentResistance$errorLevel = 0;
                     this.enchantmentResistance$accelerationRemainder = 0;
                     this.enchantmentResistance$releaseForcedChunk(level, pos);
@@ -324,7 +321,6 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
                     this.enchantmentResistance$product = "";
                     this.enchantmentResistance$ticks = 0;
                     this.enchantmentResistance$total = 0;
-                    this.enchantmentResistance$errorRate = 0;
                     this.enchantmentResistance$errorLevel = 0;
                     this.enchantmentResistance$accelerationRemainder = 0;
                     this.enchantmentResistance$releaseForcedChunk(level, pos);
@@ -347,7 +343,6 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
                     this.enchantmentResistance$product = "";
                     this.enchantmentResistance$ticks = 0;
                     this.enchantmentResistance$total = 0;
-                    this.enchantmentResistance$errorRate = 0;
                     this.enchantmentResistance$errorLevel = 0;
                     this.enchantmentResistance$accelerationRemainder = 0;
                     this.enchantmentResistance$releaseForcedChunk(level, pos);

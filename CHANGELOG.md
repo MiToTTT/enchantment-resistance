@@ -5,6 +5,14 @@
 从 0.1.3 起逐版记录；0.1.2 及以前属于 The-Demo 时期，不逐条补（见文末）。
 每个版本的 jar / zip 都在 `versions/Enchantment Resistance/_batches/<批次>/<版本>/` 留档。
 
+## 0.5.2 — 2026-12-12
+
+### 修复
+
+- 「突破」和「超越！」词条不显示。26.3 起 `ItemStack` **不再自动收集** `TooltipProvider` 组件（只对显式注册的组件调 `addToTooltip`，如告示牌文字），`LimitBreak` / `Transcendence` 的 `addToTooltip` 永远不会执行。改为在客户端用 Fabric 的 `ItemTooltipCallback` 显式补这两行。
+- `/enchantmentresistance debug book` 现在挑一本**分管该附魔**的书。原来固定给书列表第一本（海洋之书），于是「海洋之书带锋利突破」这种书根本用不上。
+- 制书页的错误率不再在完成时清零，保留最后一次场地的值；空闲时显示 0 会让人误以为场地干净。
+
 ## 0.5.1 — 2026-12-12
 
 ### 修复
