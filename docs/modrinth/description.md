@@ -25,6 +25,8 @@ Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds ench
 - Transcendence: enchantments above the vanilla maximum
 - Geology books and the injection crafting path
 - Advancement tree and a written guidebook (in-game item)
+- Enchanting table recipe changed: no book needed, just obsidian and diamonds
+- A handful of custom enchantments beyond vanilla (Amulet, Second Wind, Gladiator, Void's Protection, Snow Walker, Deep Sea Strider, and more)
 
 ## Requirements
 
