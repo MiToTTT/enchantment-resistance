@@ -345,6 +345,9 @@ public class EnchantmentResistance implements ModInitializer {
 					});
 				});
 
+		net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register(
+				(dispatcher, registryAccess, environment) -> registerDebugCommands(dispatcher));
+
 		// 附魔台实体书外观（服务端 → 客机）
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay()
 				.register(com.example.enchantmentresistance.net.EnchantBookVisualPayload.TYPE,
@@ -395,4 +398,77 @@ public class EnchantmentResistance implements ModInitializer {
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
+
+	private static void registerDebugCommands(
+			com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> dispatcher) {
+		dispatcher.register(net.minecraft.commands.Commands.literal("enchantmentresistance")
+				.requires(net.minecraft.commands.Commands.hasPermission(
+						net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
+				.then(net.minecraft.commands.Commands.literal("debug")
+						.then(net.minecraft.commands.Commands.literal("book")
+								.then(net.minecraft.commands.Commands.argument("enchantment",
+												com.mojang.brigadier.arguments.StringArgumentType.string())
+										.then(net.minecraft.commands.Commands.argument("max",
+														com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10))
+												.executes(EnchantmentResistance::debugBook))))
+						.then(net.minecraft.commands.Commands.literal("gear")
+								.then(net.minecraft.commands.Commands.argument("enchantment",
+												com.mojang.brigadier.arguments.StringArgumentType.string())
+										.then(net.minecraft.commands.Commands.argument("level",
+														com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10))
+												.executes(EnchantmentResistance::debugGear))))));
+	}
+
+	/** /enchantmentresistance debug book <enchantment> <max>：给一本带突破词条的智识之书。 */
+	private static int debugBook(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> context) {
+		var player = context.getSource().getPlayer();
+		if (player == null) {
+			return 0;
+		}
+		String raw = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "enchantment");
+		int max = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "max");
+		String id = raw.contains(":") ? raw : "minecraft:" + raw;
+		var base = com.example.enchantmentresistance.item.KnowledgeBooks.all().get(0);
+		var stack = new net.minecraft.world.item.ItemStack(base);
+		stack.set(com.example.enchantmentresistance.enchant.ModComponents.KNOWLEDGE_DATA,
+				new com.example.enchantmentresistance.item.KnowledgeData(0, java.util.List.of(),
+						java.util.List.of(new com.example.enchantmentresistance.item.KnowledgeData.Breakthrough(id, max))));
+		player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
+		context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
+				.literal("Gave a knowledge book with breakthrough: " + id + " -> " + max), false);
+		return 1;
+	}
+
+	/** /enchantmentresistance debug gear <enchantment> <level>：给一把带指定附魔和「超越！」的钻石剑。 */
+	private static int debugGear(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> context) {
+		var player = context.getSource().getPlayer();
+		if (player == null) {
+			return 0;
+		}
+		String raw = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "enchantment");
+		int level = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "level");
+		String id = raw.contains(":") ? raw : "minecraft:" + raw;
+		var lookup = context.getSource().getServer().registryAccess()
+				.lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+		var holder = lookup.get(net.minecraft.resources.ResourceKey.create(
+				net.minecraft.core.registries.Registries.ENCHANTMENT,
+				net.minecraft.resources.Identifier.tryParse(id))).orElse(null);
+		if (holder == null) {
+			context.getSource().sendFailure(net.minecraft.network.chat.Component.literal("Unknown enchantment: " + id));
+			return 0;
+		}
+		var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD);
+		var enchants = new net.minecraft.world.item.enchantment.ItemEnchantments.Mutable(
+				net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY);
+		enchants.set(holder, level);
+		stack.set(net.minecraft.core.component.DataComponents.ENCHANTMENTS, enchants.toImmutable());
+		stack.set(com.example.enchantmentresistance.enchant.ModComponents.LIMIT_BREAK,
+				new com.example.enchantmentresistance.enchant.LimitBreak(java.util.Map.of(id, level)));
+		com.example.enchantmentresistance.enchant.LimitBreaks.markTranscendence(stack);
+		player.getInventory().placeItemBackInInventory(stack, net.minecraft.util.Prediction.SERVER_ONLY);
+		context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
+				.literal("Gave a diamond sword with " + id + " " + level + " and Transcendence"), false);
+		return 1;
+	}
+
 }

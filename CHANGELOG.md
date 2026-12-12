@@ -5,6 +5,15 @@
 从 0.1.3 起逐版记录；0.1.2 及以前属于 The-Demo 时期，不逐条补（见文末）。
 每个版本的 jar / zip 都在 `versions/Enchantment Resistance/_batches/<批次>/<版本>/` 留档。
 
+## 0.4.7 — 2026-12-12
+
+### 新增
+
+- 调试/截图指令（需要 OP，权限等级 2）：
+  - `/enchantmentresistance debug book <附魔> <上限>`：给一本带该附魔突破词条的智识之书（如 `debug book sharpness 7`）
+  - `/enchantmentresistance debug gear <附魔> <等级>`：给一把带该附魔指定等级、突破许可和「超越！」的钻石剑（如 `debug gear sharpness 7`）
+  - 附魔名支持 `sharpness` 或 `minecraft:sharpness`
+
 ## 0.4.6 — 2026-12-12
 
 ### 修复
