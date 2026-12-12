@@ -266,6 +266,38 @@ public final class RitualCost {
         return "物品栏里的材料不够";
     }
 
+
+    /** 客户端本地化的材料不足提示；材料名称保留为 Component，交给接收玩家的语言环境解析。 */
+    public static net.minecraft.network.chat.Component shortfallComponent(
+            Plan plan, java.util.function.ToIntFunction<String> counter,
+            Function<String, net.minecraft.network.chat.Component> namer) {
+        for (Group group : plan.groups()) {
+            boolean any = false;
+            for (Option option : group.options()) {
+                if (counter.applyAsInt(option.itemId()) >= option.count()) {
+                    any = true;
+                    break;
+                }
+            }
+            if (!any) {
+                net.minecraft.network.chat.MutableComponent need = net.minecraft.network.chat.Component.empty();
+                for (Option option : group.options()) {
+                    if (!need.getString().isEmpty()) {
+                        need = need.append(net.minecraft.network.chat.Component.translatable(
+                                "gui.enchantment_resistance.ritual.or"));
+                    }
+                    need = need.append(namer.apply(option.itemId()))
+                            .append(net.minecraft.network.chat.Component.translatable(
+                                    "gui.enchantment_resistance.ritual.need_count", option.count()));
+                }
+                return net.minecraft.network.chat.Component.translatable(
+                        "gui.enchantment_resistance.ritual.materials_missing").append(need);
+            }
+        }
+        return net.minecraft.network.chat.Component.translatable(
+                "gui.enchantment_resistance.ritual.materials_missing_generic");
+    }
+
     /** 在同一个池里挑一个数量凑得上、偏差不超 10% 的替代品。 */
     private static Option pickAlternative(Random random, OfferingBuilder.Picked picked) {
         RitualMaterials.Entry origin = picked.entry();

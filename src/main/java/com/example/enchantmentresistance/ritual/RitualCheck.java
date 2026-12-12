@@ -147,10 +147,10 @@ public final class RitualCheck {
                 if (product.kind() != ProductKind.ENCHANTED_BOOK || !product.hasLevels()) {
                     continue;
                 }
-                boolean shouldBreak = product.label().contains("突破");
+                boolean shouldBreak = product.label().startsWith("gui.enchantment_resistance.ritual.breakthrough_");
                 require(product.breakthrough() == shouldBreak,
                         product.label() + " 的突破标记不对");
-                if (product.label().equals("V 级附魔")) {
+                if (product.label().equals("gui.enchantment_resistance.ritual.tier_5")) {
                     require(product.minVanilla() == 5, "V 级档只该出上限 V 的附魔");
                 }
             }

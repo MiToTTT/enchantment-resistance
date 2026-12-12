@@ -190,7 +190,7 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
         extractor.fill(bx, by, bx + 1, by + bh, ROW_BORDER);
         extractor.fill(bx + bw - 1, by, bx + bw, by + bh, ROW_BORDER);
         extractor.centeredText(this.font,
-                Component.literal(this.menu.craftMode() ? "附魔" : "制书"),
+                Component.translatable(this.menu.craftMode() ? "gui.enchantment_resistance.enchant.mode_enchant" : "gui.enchantment_resistance.enchant.mode_book"),
                 bx + bw / 2, by + 4, TEXT);
     }
 
@@ -297,14 +297,14 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
     private String tierLine(EnchantPlan.Option option) {
         int tier = option.tier();
         if (tier < 3 && tier + 1 > this.menu.knowledgeTier()) {
-            return "需智识书架 ×" + (tier == 1 ? 5 : 10);
+            return Component.translatable("gui.enchantment_resistance.enchant.shelves_required", tier == 1 ? 5 : 10).getString();
         }
         if (tier >= 3) {
-            return "III 阶 · 已满";
+            return Component.translatable("gui.enchantment_resistance.enchant.tier_full").getString();
         }
         int cost = tier == 1 ? PlanService.UPGRADE_I_TO_II : PlanService.UPGRADE_II_TO_III;
         String next = tier == 1 ? "I→II" : "II→III";
-        return next + " 需 " + cost + " 级";
+        return next + Component.translatable("gui.enchantment_resistance.enchant.tier_required", cost).getString();
     }
 
     private boolean canAfford(EnchantPlan.Option option) {
@@ -400,14 +400,14 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
         if (this.menu.craftMode()) {
             // 制书页不写标题；悬停切换按钮时给一句回附魔页
             if (overModeButton) {
-                extractor.text(this.font, Component.literal("回到附魔页"), 8, 6, TEXT_MUTED, false);
+                extractor.text(this.font, Component.translatable("gui.enchantment_resistance.enchant.back_to_enchant"), 8, 6, TEXT_MUTED, false);
             }
             return;
         }
         if (overModeButton) {
             // 悬停提示占标题的位置，避免盖到右上角的「制书」按钮
             String hint = this.font.plainSubstrByWidth(
-                    "放入一本书，把它做成这个群系的智识之书", 132);
+                    Component.translatable("gui.enchantment_resistance.enchant.make_book_hint").getString(), 132);
             extractor.text(this.font, Component.literal(hint), 8, 6, TEXT_MUTED, false);
         } else {
             extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TEXT, false);

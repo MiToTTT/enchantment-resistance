@@ -389,13 +389,15 @@ public class EnchantTableMenu extends AbstractContainerMenu {
             // 生产不可打断：生产中不许切页；产物没拿走之前也不许
             if (this.productionActive()) {
                 if (player instanceof ServerPlayer server) {
-                    server.sendOverlayMessage(Component.translatable("gui.enchantment_resistance.enchant.craft_busy"));
+                    server.sendOverlayMessage(
+                            Component.translatable("gui.enchantment_resistance.enchant.craft_busy"));
                 }
                 return false;
             }
             if (!this.container.getItem(CRAFT_OUTPUT).isEmpty()) {
                 if (player instanceof ServerPlayer server) {
-                    server.sendOverlayMessage(Component.translatable("gui.enchantment_resistance.enchant.craft_take_output"));
+                    server.sendOverlayMessage(
+                            Component.translatable("gui.enchantment_resistance.enchant.craft_take_output"));
                 }
                 return false;
             }

@@ -5,6 +5,19 @@
 从 0.1.3 起逐版记录；0.1.2 及以前属于 The-Demo 时期，不逐条补（见文末）。
 每个版本的 jar / zip 都在 `versions/Enchantment Resistance/_batches/<批次>/<版本>/` 留档。
 
+## 0.4.5 — 2026-12-12
+
+### 本地化
+
+- 合并外部本地化工程（基于 0.4.3）：界面文案全面迁进 lang，中英各 188 个 key，覆盖委托板、附魔台、讲台系统消息、仪式档位与失败台词、天气名、命令输出、材料不足提示。
+- 向导书《这是阻力的一部分》按玩家客户端语言（`clientInformation().language()`）发中文版或英文版。
+- 旧存档里存着中文失败台词的，读档时做了 key 映射兼容，不会显示成原始 key。
+- 保留 0.4.4 的切页提示（「制书进行中」/「先把制好的书取走」）。
+
+### 修复
+
+- 合并带进来的两处编译问题：26.3 的 `Component` 接口没有 `append`（要用 `MutableComponent`）；`RitualFailure.villagerLine` 改为返回 lang key 后，`RitualFailureCheck` 的旧中文前缀断言同步改成 key 前缀。
+
 ## 0.4.4 — 2026-12-12
 
 ### 调整

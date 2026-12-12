@@ -7,6 +7,7 @@ import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.util.Prediction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.Component;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -56,7 +57,7 @@ public class EnchantmentResistance implements ModInitializer {
 			if (player.entityTags().contains("enchantment_resistance_guide_given")) {
 				return;
 			}
-			player.getInventory().placeItemBackInInventory(GuideBook.create(), Prediction.SERVER_ONLY);
+			player.getInventory().placeItemBackInInventory(GuideBook.create(player.clientInformation().language()), Prediction.SERVER_ONLY);
 			player.addTag("enchantment_resistance_guide_given");
 		});
 
@@ -99,7 +100,7 @@ public class EnchantmentResistance implements ModInitializer {
 											}
 											if (lectern == null && table == null) {
 												context.getSource().sendFailure(net.minecraft.network.chat.Component
-														.literal("16 格内没有可推进的讲台或附魔台"));
+														.translatable("command.enchantment_resistance.no_nearby_workstation"));
 												return 0;
 											}
 											if (lectern != null) {
@@ -111,8 +112,11 @@ public class EnchantmentResistance implements ModInitializer {
 											boolean hasLectern = lectern != null;
 											boolean hasTable = table != null;
 											context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
-													.literal("已推进：讲台委托 " + (hasLectern ? "是" : "无")
-															+ "，制书 " + (hasTable ? "是" : "无")), false);
+										.translatable("command.enchantment_resistance.advanced",
+												net.minecraft.network.chat.Component.translatable(hasLectern
+													? "command.enchantment_resistance.yes" : "command.enchantment_resistance.none"),
+												net.minecraft.network.chat.Component.translatable(hasTable
+													? "command.enchantment_resistance.yes" : "command.enchantment_resistance.none")), false);
 											return 1;
 										}))
 								.then(net.minecraft.commands.Commands.literal("knowledge")
@@ -148,12 +152,12 @@ public class EnchantmentResistance implements ModInitializer {
 													}
 													if (nearest == null) {
 														context.getSource().sendFailure(net.minecraft.network.chat.Component
-																.literal("附近没有已注册的图书馆（16 格内）"));
+																.translatable("command.enchantment_resistance.no_library"));
 														return 0;
 													}
 													nearest.enchantmentResistance$setKnowledge(server, nearestPos, target);
 													context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
-															.literal("已把最近的图书馆设为 " + target + " 级"), false);
+															.translatable("command.enchantment_resistance.library_level_set", target), false);
 													return 1;
 												})))));
 		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(
@@ -201,7 +205,7 @@ public class EnchantmentResistance implements ModInitializer {
 							}
 							if (library.enchantmentResistance$registerFailed()) {
 								player.sendOverlayMessage(net.minecraft.network.chat.Component
-										.literal("附近已经有一座图书馆了"));
+										.translatable("command.enchantment_resistance.library_exists"));
 							}
 						}
 					});

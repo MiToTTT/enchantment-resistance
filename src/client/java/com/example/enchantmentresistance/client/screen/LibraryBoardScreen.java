@@ -89,7 +89,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         super.init();
         int left = boardLeft();
         int top = panelTop();
-        addRenderableWidget(Button.builder(Component.translatable("gui.enchantment_resistance.board.close"), button -> this.onClose())
+        addRenderableWidget(Button.builder(boardComponent("gui.enchantment_resistance.common.close"), button -> this.onClose())
                 .bounds(left + 204, top + 176, 58, 14)
                 .build());
         if (this.recordsCollapsed) {
@@ -116,11 +116,11 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             return;
         }
         if (!state.registered()) {
-            addRenderableWidget(Button.builder(Component.translatable("gui.enchantment_resistance.board.register"),
+            addRenderableWidget(Button.builder(boardComponent("gui.enchantment_resistance.board.register"),
                             button -> enchantmentResistance$register())
                     .bounds(left + 12, top + 152, 80, 14)
                     .build());
-            addRenderableWidget(Button.builder(Component.translatable("gui.enchantment_resistance.board.back_lectern"),
+            addRenderableWidget(Button.builder(boardComponent("gui.enchantment_resistance.board.return_lectern"),
                             button -> enchantmentResistance$returnToLectern())
                     .bounds(left + 100, top + 152, 80, 14)
                     .build());
@@ -135,7 +135,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
                     : (record.length == 4 ? parseInt(record[3]) : 2);
             if (!this.recordsCollapsed && status == 0 && state.pendingCount() == 0) {
                 int index = i;
-                addRenderableWidget(Button.builder(Component.translatable("gui.enchantment_resistance.board.redo"),
+                addRenderableWidget(Button.builder(boardComponent("gui.enchantment_resistance.board.redo"),
                                 button -> enchantmentResistance$redo(index))
                         .bounds(recordLeft() + 80, top + 34 + i * 18, 30, 12)
                         .build());
@@ -150,10 +150,10 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
                             button -> enchantmentResistance$reject(index))
                     .bounds(left + 216, top + ROW_Y + row * ROW_STEP + 4, 12, 12)
                     .build();
-            reject.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("gui.enchantment_resistance.board.reject")));
+            reject.setTooltip(net.minecraft.client.gui.components.Tooltip.create(boardComponent("gui.enchantment_resistance.board.reject")));
             addRenderableWidget(reject);
             if (state.pendingCount() == 0) {
-                addRenderableWidget(Button.builder(Component.translatable("gui.enchantment_resistance.board.accept"),
+                addRenderableWidget(Button.builder(boardComponent("gui.enchantment_resistance.board.accept"),
                                 button -> enchantmentResistance$accept(index))
                         .bounds(left + 230, top + ROW_Y + row * ROW_STEP + 2, 30, 16)
                         .build());
@@ -273,8 +273,17 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         return text.replace(" ×", "×").replace(" · ", "·").replace(" ·", "·").replace("· ", "·");
     }
 
+    /** 委托板所有本地化文案先解析，再经过 boardText 清洗，避免资源包字体字符污染板面。 */
+    private static net.minecraft.network.chat.MutableComponent boardComponent(String key, Object... args) {
+        return Component.literal(boardText(Component.translatable(key, args).getString()));
+    }
+
     /** 板面文字统一洗：去格式码、控制/格式字符、私有区图标，避免资源包/语言改板子配色。 */
     private static String boardText(String text) {
+        return localizeBoardLabels(sanitizeBoardText(text));
+    }
+
+    private static String sanitizeBoardText(String text) {
         if (text == null) {
             return "";
         }
@@ -303,13 +312,50 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         return out.toString();
     }
 
+    /** 新存档用翻译 key 作为产物标签；同时兼容旧存档里的中文标签。 */
+    private static String localizeBoardLabels(String text) {
+        String[][] labels = {
+                {"上限 III 的 III 级", "gui.enchantment_resistance.ritual.level_3_cap_3"},
+                {"上限 V 的 IV 级", "gui.enchantment_resistance.ritual.level_4_cap_5"},
+                {"满级 III", "gui.enchantment_resistance.ritual.max_level_3"},
+                {"V 上限突破 VI", "gui.enchantment_resistance.ritual.breakthrough_6"},
+                {"V 上限突破 VII", "gui.enchantment_resistance.ritual.breakthrough_7"},
+                {"III 上限突破 IV", "gui.enchantment_resistance.ritual.breakthrough_4"},
+                {"III 上限突破 V", "gui.enchantment_resistance.ritual.breakthrough_5"},
+                {"I–II 级附魔", "gui.enchantment_resistance.ritual.tier_1_2"},
+                {"III–IV 级附魔", "gui.enchantment_resistance.ritual.tier_3_4"},
+                {"III 级附魔", "gui.enchantment_resistance.ritual.tier_3"},
+                {"V 级附魔", "gui.enchantment_resistance.ritual.tier_5"},
+                {"智识之书", "gui.enchantment_resistance.ritual.knowledge_book"},
+                {"附魔金苹果", "gui.enchantment_resistance.ritual.enchanted_golden_apple"},
+                {"宝藏附魔", "gui.enchantment_resistance.ritual.treasure_enchantment"},
+                {"护符", "gui.enchantment_resistance.ritual.amulet"},
+                {"二次呼吸 III", "gui.enchantment_resistance.ritual.second_wind_iii"},
+                {"二次呼吸 IV", "gui.enchantment_resistance.ritual.second_wind_iv"},
+                {"附魔书", "gui.enchantment_resistance.ritual.enchanted_book"},
+                {"羊毛", "gui.enchantment_resistance.ritual.wool"},
+                {"·失败", "gui.enchantment_resistance.ritual.failed_suffix"}
+        };
+        String result = text;
+        for (String[] label : labels) {
+            result = result.replace(label[1], sanitizeBoardText(Component.translatable(label[1]).getString()));
+        }
+        result = result.replace("gui.enchantment_resistance.ritual.enchanted_golden_apple", sanitizeBoardText(
+                Component.translatable("gui.enchantment_resistance.ritual.enchanted_golden_apple").getString()));
+        String bookName = sanitizeBoardText(Component.translatable("gui.enchantment_resistance.ritual.book").getString());
+        result = result.replace("书本×", bookName + "×").replace("书×", bookName + "×");
+        for (String[] label : labels) {
+            result = result.replace(label[0], sanitizeBoardText(Component.translatable(label[1]).getString()));
+        }
+        return result;
+    }
+
     /** 前台「所需材料」不显示那本普通书；悬停仍显示完整清单。 */
     private static String frontNeed(String need) {
         StringBuilder builder = new StringBuilder();
         for (String part : boardText(compact(need)).split("·")) {
             String name = part.contains("×") ? part.substring(0, part.lastIndexOf("×")) : part;
-            String plainBook = Component.translatable("item.minecraft.book").getString();
-            if (name.equals(plainBook) || name.equals("书") || name.equals("书本")) {
+            if (name.equals("书") || name.equals("书本") || name.equals("Book")) {
                 continue;
             }
             if (builder.length() > 0) {
@@ -337,10 +383,10 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         var pose = extractor.pose();
         pose.pushMatrix();
         pose.scale(2.0F, 2.0F);
-        extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.title"), (int) ((left + 12) / 2.0F),
+        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.library_title"), (int) ((left + 12) / 2.0F),
                 (int) ((top + 6) / 2.0F), INK, false);
         pose.popMatrix();
-        extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.subtitle"), left + 12, top + 24,
+        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.library_subtitle"), left + 12, top + 24,
                 MUTED, false);
         extractor.fill(left + 12, top + 36, left + 263, top + 37, BORDER);
 
@@ -356,7 +402,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
 
         BoardStatePayload state = state();
         if (state == null) {
-            extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.loading"), left + 12, top + 60,
+            extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.loading"), left + 12, top + 60,
                     MUTED, false);
             drawRecordPanel(extractor);
             return;
@@ -366,7 +412,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             return;
         }
 
-        extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.knowledge_level"), left + 12, top + 40, INK, false);
+        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.knowledge_level"), left + 12, top + 40, INK, false);
         for (int i = 0; i < 5; i++) {
             int px = left + 64 + i * 10;
             boolean filled = i < state.level();
@@ -380,7 +426,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
                 left + 118, top + 40, INK, false);
 
         // 规模：分母是升到下一级需要的书架数
-        extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.scale"), left + 12, top + 54, INK, false);
+        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.library_scale"), left + 12, top + 54, INK, false);
         int threshold = state.level() >= 5
                 ? LibraryScale.THRESHOLDS[LibraryScale.THRESHOLDS.length - 1]
                 : LibraryScale.THRESHOLDS[Math.min(state.level(), LibraryScale.THRESHOLDS.length - 1)];
@@ -394,7 +440,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
                 left + 180, top + 54, INK, false);
 
         // 状态：一颗宝石
-        extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.status"), left + 12, top + 68, INK, false);
+        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.status"), left + 12, top + 68, INK, false);
         boolean warning = !LibraryScale.supports(state.shelves(), state.level() + 1);
         drawDiamond(extractor, left + 38, top + 72, 4, 0xFF5A4A2A);
         drawDiamond(extractor, left + 38, top + 72, 3, warning ? BAD : GOOD);
@@ -465,8 +511,8 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         }
         if (inside(mouseX, mouseY, left + 248, top + 4, left + 262, top + 18)) {
             extractor.setComponentTooltipForNextFrame(this.font, List.of(
-                    Component.translatable("gui.enchantment_resistance.board.help.record"),
-                    Component.translatable("gui.enchantment_resistance.board.help.slash")), mouseX, mouseY);
+                    boardComponent("gui.enchantment_resistance.board.record_hint"),
+                    boardComponent("gui.enchantment_resistance.board.alternatives_hint")), mouseX, mouseY);
             return;
         }
         if (!this.recordsCollapsed) {
@@ -490,25 +536,23 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         String[] parts = weather.split("\\|", 2);
         StringBuilder builder = new StringBuilder();
         if (parts.length > 0 && !parts[0].isEmpty()) {
-            builder.append(Component.translatable("gui.enchantment_resistance.board.weather.affinity").getString()).append(weatherName(parts[0]));
+            builder.append(boardText(boardComponent("gui.enchantment_resistance.board.weather_affinity").getString())).append(weatherName(parts[0]));
         }
         if (parts.length > 1 && !parts[1].isEmpty()) {
             if (builder.length() > 0) {
                 builder.append(" / ");
             }
-            builder.append(Component.translatable("gui.enchantment_resistance.board.weather.fear").getString()).append(weatherName(parts[1]));
+            builder.append(boardText(boardComponent("gui.enchantment_resistance.board.weather_fear").getString())).append(weatherName(parts[1]));
         }
-        return builder.length() == 0
-                ? Component.translatable("gui.enchantment_resistance.board.weather.none").getString()
-                : builder.toString();
+        return builder.length() == 0 ? boardText(boardComponent("gui.enchantment_resistance.board.no_weather").getString()) : builder.toString();
     }
 
     private static String weatherName(String code) {
         return switch (code) {
-            case "CLEAR" -> Component.translatable("enchantment_resistance.weather.clear").getString();
-            case "RAIN" -> Component.translatable("enchantment_resistance.weather.rain").getString();
-            case "SNOW" -> Component.translatable("enchantment_resistance.weather.snow").getString();
-            case "THUNDER" -> Component.translatable("enchantment_resistance.weather.thunder").getString();
+            case "CLEAR" -> boardText(boardComponent("gui.enchantment_resistance.weather.clear_short").getString());
+            case "RAIN" -> boardText(boardComponent("gui.enchantment_resistance.weather.rain_short").getString());
+            case "SNOW" -> boardText(boardComponent("gui.enchantment_resistance.weather.snow_short").getString());
+            case "THUNDER" -> boardText(boardComponent("gui.enchantment_resistance.weather.thunder_short").getString());
             default -> code;
         };
     }
@@ -522,25 +566,22 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         String need = parts.length > 3 ? parts[3] : "";
         int status = parts.length > 4 ? parseInt(parts[4]) : 2;
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.literal(Component.translatable("gui.enchantment_resistance.board.record.product").getString()
-                + boardText(compact(label))));
+        lines.add(boardComponent("gui.enchantment_resistance.board.product").append(Component.literal(boardText(compact(label)))));
         if (!tier.isEmpty()) {
-            lines.add(Component.literal(Component.translatable("gui.enchantment_resistance.board.record.tier").getString()
-                + roman(parseInt(tier))));
+            lines.add(boardComponent("gui.enchantment_resistance.board.ritual_tier").append(Component.literal(roman(parseInt(tier)))));
         }
         if (redo > 0) {
-            lines.add(Component.literal(Component.translatable("gui.enchantment_resistance.board.record.redo").getString()
-                + redo));
+            lines.add(boardComponent("gui.enchantment_resistance.board.redo_count", redo));
         }
         if (!need.isEmpty()) {
             lines.addAll(needTooltip(need));
         }
         if (status == 1) {
-            lines.add(Component.translatable("gui.enchantment_resistance.board.record.too_expensive"));
+            lines.add(boardComponent("gui.enchantment_resistance.board.too_expensive"));
         } else if (status == 2) {
-            lines.add(Component.translatable("gui.enchantment_resistance.board.record.no_more"));
+            lines.add(boardComponent("gui.enchantment_resistance.board.cannot_redo"));
         } else {
-            lines.add(Component.translatable("gui.enchantment_resistance.board.record.can_redo"));
+            lines.add(boardComponent("gui.enchantment_resistance.board.can_redo"));
         }
         return lines;
     }
@@ -553,7 +594,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
      */
     private static List<Component> needTooltip(String need) {
         List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable("gui.enchantment_resistance.board.need"));
+        lines.add(boardComponent("gui.enchantment_resistance.board.required"));
         for (String part : boardText(compact(need)).split("·")) {
             if (!part.isBlank()) {
                 lines.add(Component.literal(part));
@@ -587,14 +628,14 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         if (this.recordsCollapsed) {
             // 收起态：工作台里的 24×76 竖直窄条，竖排「仪式记录」+ 展开箭头
             drawPanel(extractor, left, top, 24, 76, RECORD_PARCHMENT);
-            extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.label1"), left + 6, top + 8, INK, false);
-            extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.label2"), left + 6, top + 20, INK, false);
-            extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.label3"), left + 6, top + 32, INK, false);
-            extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.label4"), left + 6, top + 44, INK, false);
+            extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.record_tab_1"), left + 6, top + 8, INK, false);
+            extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.record_tab_2"), left + 6, top + 20, INK, false);
+            extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.record_tab_3"), left + 6, top + 32, INK, false);
+            extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.record_tab_4"), left + 6, top + 44, INK, false);
             return;
         }
         drawPanel(extractor, left, top, RECORD_W, RECORD_H, RECORD_PARCHMENT);
-        extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.title"), left + 8, top + 6, INK, false);
+        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.records"), left + 8, top + 6, INK, false);
         extractor.fill(left + 8, top + 26, left + RECORD_W - 8, top + 27, BORDER);
         String[] records = records(state());
         boolean empty = true;
@@ -605,7 +646,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             }
         }
         if (empty) {
-            extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.empty"), left + 12, top + 36,
+            extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.no_records"), left + 12, top + 36,
                     MUTED, false);
             return;
         }
@@ -630,10 +671,10 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             int status = parts.length >= 5 ? parseInt(parts[4])
                     : (parts.length == 4 ? parseInt(parts[3]) : 2);
             if (status == 1) {
-                extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.too_expensive"),
+                extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.too_expensive"),
                         left + 66, rowTop + 3, BAD, false);
             } else if (status == 2) {
-                extractor.text(this.font, Component.translatable("gui.enchantment_resistance.board.record.no_more"),
+                extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.cannot_redo"),
                         left + 66, rowTop + 3, BAD, false);
             }
         }
@@ -670,15 +711,15 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             long now = this.minecraft != null && this.minecraft.level != null
                     ? this.minecraft.level.getGameTime() : 0;
             long hours = Math.max(0, state.pendingFinish() - now) / 1000;
-            return Component.translatable("gui.enchantment_resistance.board.pending", hours).getString();
+            return boardComponent("gui.enchantment_resistance.board.pending_hours", hours).getString();
         }
         if (!LibraryScale.supports(state.shelves(), state.level() + 1)) {
-            return Component.translatable("gui.enchantment_resistance.board.paused").getString();
+            return boardComponent("gui.enchantment_resistance.board.shelves_paused").getString();
         }
         long ticks = state.accumulated();
         long days = ticks / CommissionBoard.DAY_TICKS;
         long hours = (ticks % CommissionBoard.DAY_TICKS) / 1000;
-        return Component.translatable("gui.enchantment_resistance.board.accumulating", days, hours).getString();
+        return boardComponent("gui.enchantment_resistance.board.accumulating", days, hours).getString();
     }
 
     private static String roman(int level) {

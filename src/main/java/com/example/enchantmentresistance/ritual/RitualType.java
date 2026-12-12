@@ -9,53 +9,53 @@ public enum RitualType {
 
     /** I 级 · 主体档。 */
     TIER1_MAIN(1, 20, 80, new ProductOption[]{
-            ProductOption.enchant("I–II 级附魔", 1, 2)
+            ProductOption.enchant("gui.enchantment_resistance.ritual.tier_1_2", 1, 2)
     }),
 
     /** I 级 · 小概率档。 */
     TIER1_RARE(1, 30, 20, new ProductOption[]{
-            ProductOption.enchant("III 级附魔", 3, 3, 3, 0),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.tier_3", 3, 3, 3, 0),
             ProductOption.knowledgeBook()
     }),
 
     /** II 级 · 主体档。 */
     TIER2_MAIN(2, 60, 80, new ProductOption[]{
-            ProductOption.enchant("III–IV 级附魔", 3, 4, 4, 0)
+            ProductOption.enchant("gui.enchantment_resistance.ritual.tier_3_4", 3, 4, 4, 0)
     }),
 
     /** II 级 · 小概率档。 */
     TIER2_RARE(2, 80, 20, new ProductOption[]{
-            ProductOption.enchant("V 级附魔", 5, 5, 5, 0),
-            ProductOption.enchant("上限 III 的 III 级", 3, 3, 3, 3),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.tier_5", 5, 5, 5, 0),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.level_3_cap_3", 3, 3, 3, 3),
             ProductOption.knowledgeBook()
     }),
 
     /** III 级 · 保底档。 */
     TIER3_GUARANTEED(3, 120, 25, new ProductOption[]{
-            ProductOption.enchant("上限 V 的 IV 级", 4, 4, 4, 0),
-            ProductOption.enchant("满级 III", 3, 3, 3, 3)
+            ProductOption.enchant("gui.enchantment_resistance.ritual.level_4_cap_5", 4, 4, 4, 0),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.max_level_3", 3, 3, 3, 3)
     }),
 
     /** III 级 · 一般档。 */
     TIER3_COMMON(3, 150, 25, new ProductOption[]{
-            ProductOption.enchant("V 级附魔", 5, 5, 5, 0),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.tier_5", 5, 5, 5, 0),
             ProductOption.goldenApple(),
             ProductOption.knowledgeBook()
     }),
 
     /** III 级 · 稀有档。 */
     TIER3_RARE(3, 180, 25, new ProductOption[]{
-            ProductOption.enchantBreakthrough("V 上限突破 VI", 6, 6, 5, 5),
-            ProductOption.enchantBreakthrough("V 上限突破 VII", 7, 7, 5, 5),
-            ProductOption.enchantBreakthrough("III 上限突破 IV", 4, 4, 3, 3),
-            ProductOption.enchant("护符", 0, 0),
-            ProductOption.enchant("二次呼吸 III", 0, 0),
-            ProductOption.enchant("二次呼吸 IV", 0, 0)
+            ProductOption.enchantBreakthrough("gui.enchantment_resistance.ritual.breakthrough_6", 6, 6, 5, 5),
+            ProductOption.enchantBreakthrough("gui.enchantment_resistance.ritual.breakthrough_7", 7, 7, 5, 5),
+            ProductOption.enchantBreakthrough("gui.enchantment_resistance.ritual.breakthrough_4", 4, 4, 3, 3),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.amulet", 0, 0),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.second_wind_iii", 0, 0),
+            ProductOption.enchant("gui.enchantment_resistance.ritual.second_wind_iv", 0, 0)
     }),
 
     /** III 级 · 最稀有档。 */
     TIER3_LEGENDARY(3, 200, 25, new ProductOption[]{
-            ProductOption.enchantBreakthrough("III 上限突破 V", 5, 5, 3, 3),
+            ProductOption.enchantBreakthrough("gui.enchantment_resistance.ritual.breakthrough_5", 5, 5, 3, 3),
             ProductOption.treasure()
     });
 
@@ -113,16 +113,16 @@ public enum RitualType {
         }
 
         public static ProductOption knowledgeBook() {
-            return new ProductOption(ProductKind.KNOWLEDGE_BOOK, "智识之书", 0, 0, 0, 0, false);
+            return new ProductOption(ProductKind.KNOWLEDGE_BOOK, "gui.enchantment_resistance.ritual.knowledge_book", 0, 0, 0, 0, false);
         }
 
         public static ProductOption goldenApple() {
-            return new ProductOption(ProductKind.GOLDEN_APPLE, "附魔金苹果", 0, 0, 0, 0, false);
+            return new ProductOption(ProductKind.GOLDEN_APPLE, "gui.enchantment_resistance.ritual.enchanted_golden_apple", 0, 0, 0, 0, false);
         }
 
         /** 宝藏附魔：本质仍是附魔书，单独标出来方便显示。 */
         public static ProductOption treasure() {
-            return new ProductOption(ProductKind.ENCHANTED_BOOK, "宝藏附魔", 0, 0, 0, 0, false);
+            return new ProductOption(ProductKind.ENCHANTED_BOOK, "gui.enchantment_resistance.ritual.treasure_enchantment", 0, 0, 0, 0, false);
         }
 
         public boolean hasLevels() {

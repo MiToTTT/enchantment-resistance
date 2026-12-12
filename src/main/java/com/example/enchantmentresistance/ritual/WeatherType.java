@@ -7,19 +7,23 @@ package com.example.enchantmentresistance.ritual;
  */
 public enum WeatherType {
 
-    CLEAR("晴天"),
-    RAIN("降雨"),
-    SNOW("降雪"),
-    THUNDER("雷暴");
+    CLEAR("gui.enchantment_resistance.weather.clear"),
+    RAIN("gui.enchantment_resistance.weather.rain"),
+    SNOW("gui.enchantment_resistance.weather.snow"),
+    THUNDER("gui.enchantment_resistance.weather.thunder");
 
-    private final String label;
+    private final String translationKey;
 
-    WeatherType(String label) {
-        this.label = label;
+    WeatherType(String translationKey) {
+        this.translationKey = translationKey;
     }
 
-    public String label() {
-        return label;
+    public String translationKey() {
+        return translationKey;
+    }
+
+    public net.minecraft.network.chat.Component label() {
+        return net.minecraft.network.chat.Component.translatable(translationKey);
     }
 
     /** 有降水吗（晴天没有）。 */

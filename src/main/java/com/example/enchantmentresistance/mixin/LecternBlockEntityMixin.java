@@ -307,11 +307,11 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
             return false;
         }
         if (this.enchantmentResistance$board.recordRedo[index] >= RitualRecord.MAX_REDOS) {
-            player.sendSystemMessage(Component.literal("不可再演"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.cannot_redo"));
             return false;
         }
         if (this.enchantmentResistance$recordStatus(index) == 1) {
-            player.sendSystemMessage(Component.literal("过于昂贵！"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.too_expensive"));
             return false;
         }
         if (this.enchantmentResistance$pendingCount() > 0) {
@@ -320,12 +320,12 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
         String[] redoParts = this.enchantmentResistance$board.recordLines[index].split("\\|", 2);
         int redoTier = redoParts.length > 0 ? safeInt(redoParts[0]) : 0;
         if (redoTier > CommissionBoard.maxRitualTier(enchantmentResistance$effectiveLevel())) {
-            player.sendSystemMessage(Component.literal("现在的图书馆规模撑不起这一档仪式"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.library_too_small"));
             return false;
         }
         if (!enchantmentResistance$claimedByLibrarian((ServerLevel) player.level(),
                 ((BlockEntity) (Object) this).getBlockPos())) {
-            player.sendSystemMessage(Component.literal("图书馆需要一位主持仪式的管理员"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.librarian_required"));
             return false;
         }
         int redo = this.enchantmentResistance$board.recordRedo[index];
@@ -333,7 +333,7 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
         RitualCost.Plan scaled = parseCost(this.enchantmentResistance$board.recordCost[index]).scale(multiplier);
         int[] chosen = chooseGroups(scaled);
         if (chosen == null) {
-            player.sendSystemMessage(Component.literal(shortfall(scaled)));
+            player.sendSystemMessage(shortfallComponent(scaled));
             return false;
         }
         payGroups(scaled, chosen);
@@ -347,7 +347,7 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
         this.enchantmentResistance$pending.redo[pend] = redo + 1;
         this.enchantmentResistance$pending.record[pend] = false;
         this.enchantmentResistance$board.recordRedo[index] = redo + 1;
-        player.sendSystemMessage(Component.literal("村民们开始重做这场仪式……"));
+        player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.redo_started"));
         BlockEntity self = (BlockEntity) (Object) this;
         self.setChanged();
         if (player.level() instanceof ServerLevel server) {
@@ -576,8 +576,21 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
     }
 
     @Unique
-    private String shortfall(RitualCost.Plan plan) {
-        return RitualCost.shortfall(plan, this::countInInventory, LecternBlockEntityMixin::itemName);
+    private Component shortfallComponent(RitualCost.Plan plan) {
+        return RitualCost.shortfallComponent(plan, this::countInInventory,
+                LecternBlockEntityMixin::itemNameComponent);
+    }
+
+    @Unique
+    private static Component itemNameComponent(String id) {
+        if ("#minecraft:wool".equals(id)) {
+            return Component.translatable("gui.enchantment_resistance.ritual.wool");
+        }
+        if (id.startsWith("#")) {
+            return Component.literal(id.substring(1));
+        }
+        Item item = itemOf(id);
+        return item == Items.AIR ? Component.literal(id) : new ItemStack(item).getHoverName();
     }
 
     @Unique
@@ -620,7 +633,7 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
     @Unique
     private static String itemName(String id) {
         if ("#minecraft:wool".equals(id)) {
-            return "羊毛";
+            return "gui.enchantment_resistance.ritual.wool";
         }
         if (id.startsWith("#")) {
             return id.substring(1);
@@ -650,24 +663,24 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
             }
         }
         if (!claimed) {
-            player.sendSystemMessage(Component.literal("这座讲台还没有被认领为图书馆"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.not_registered"));
             return false;
         }
         // 仪式必须由村民把讲台当工作方块（图书管理员）才能进行
         if (!enchantmentResistance$claimedByLibrarian((ServerLevel) player.level(), selfPos)) {
-            player.sendSystemMessage(Component.literal("图书馆需要一位主持仪式的管理员"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.librarian_required"));
             return false;
         }
         // 书架规模撑不起这一档：拆了书架就得先补回来
         if (this.enchantmentResistance$board.rowTier[row] > CommissionBoard.maxRitualTier(enchantmentResistance$effectiveLevel())) {
-            player.sendSystemMessage(Component.literal("现在的图书馆规模撑不起这一档仪式"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.library_too_small"));
             return false;
         }
         int pendingSlot = 0;
         RitualCost.Plan cost = parseCost(this.enchantmentResistance$board.rowCost[row]);
         int[] chosen = chooseGroups(cost);
         if (chosen == null) {
-            player.sendSystemMessage(Component.literal(shortfall(cost)));
+            player.sendSystemMessage(shortfallComponent(cost));
             return false;
         }
         payGroups(cost, chosen);
@@ -693,7 +706,7 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
         this.enchantmentResistance$board.rowProduct[row] = "";
         this.enchantmentResistance$board.rowTier[row] = 0;
         refillRow(row);
-        player.sendSystemMessage(Component.literal("村民们稍后会将你的委托提上进程……"));
+        player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.commission_queued"));
         BlockEntity self = (BlockEntity) (Object) this;
         self.setChanged();
         if (player.level() instanceof ServerLevel server) {
@@ -810,7 +823,14 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
             }
             if (noticePlayer != null && noticePlayer.level() == level
                     && noticePlayer.blockPosition().distSqr(pos) <= enchantmentResistance$NOTICE_RADIUS * enchantmentResistance$NOTICE_RADIUS) {
-                noticePlayer.sendSystemMessage(Component.literal(this.enchantmentResistance$noticeText));
+                String notice = switch (this.enchantmentResistance$noticeText) {
+                    case "很抱歉，仪式失败了……我们什么也没保住" -> "gui.enchantment_resistance.ritual.failure.nothing";
+                    case "很抱歉，仪式失败了……我们也不知道这结果是个什么东西" -> "gui.enchantment_resistance.ritual.failure.deviation";
+                    case "很抱歉，仪式失败了……这东西我们不敢碰，你自己看吧" -> "gui.enchantment_resistance.ritual.failure.cursed";
+                    default -> this.enchantmentResistance$noticeText;
+                };
+                noticePlayer.sendSystemMessage(notice.startsWith("gui.enchantment_resistance.")
+                        ? Component.translatable(notice) : Component.literal(notice));
                 this.enchantmentResistance$noticeOwner = "";
                 this.enchantmentResistance$noticeText = "";
                 ((BlockEntity) (Object) this).setChanged();
@@ -930,12 +950,12 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
             }
         }
         if (notify) {
-            player.sendSystemMessage(Component.literal("仪式结束了……"));
+            player.sendSystemMessage(Component.translatable("gui.enchantment_resistance.ritual.finished"));
         }
         if (!failureLine.isEmpty()) {
             BlockPos selfPos = ((BlockEntity) (Object) this).getBlockPos();
             if (player.blockPosition().distSqr(selfPos) <= enchantmentResistance$NOTICE_RADIUS * enchantmentResistance$NOTICE_RADIUS) {
-                player.sendSystemMessage(Component.literal(failureLine));
+                player.sendSystemMessage(Component.translatable(failureLine));
             } else {
                 String owner = this.enchantmentResistance$pending.owner[slot];
                 this.enchantmentResistance$noticeOwner = owner == null || owner.isEmpty()
@@ -1015,7 +1035,7 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
     private static String[] concreteProduct(Random random, ServerLevel level,
                                             RitualType.ProductOption product, int count) {
         if (product.kind() == ProductKind.GOLDEN_APPLE) {
-            return new String[]{"附魔金苹果×" + count, "apple|" + count};
+            return new String[]{"gui.enchantment_resistance.ritual.enchanted_golden_apple×" + count, "apple|" + count};
         }
         if (product.kind() == ProductKind.KNOWLEDGE_BOOK) {
             // 异界之书只从 1/2048 的野外战利品出，仪式不产
@@ -1030,14 +1050,14 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
         String enchantmentId;
         int enchantmentLevel;
         String fixedId = switch (product.label()) {
-            case "护符" -> "enchantment_resistance:amulet";
-            case "二次呼吸 III", "二次呼吸 IV" -> "enchantment_resistance:second_wind";
+            case "gui.enchantment_resistance.ritual.amulet" -> "enchantment_resistance:amulet";
+            case "gui.enchantment_resistance.ritual.second_wind_iii", "gui.enchantment_resistance.ritual.second_wind_iv" -> "enchantment_resistance:second_wind";
             default -> null;
         };
         if (fixedId != null) {
             enchantmentId = fixedId;
-            enchantmentLevel = product.label().endsWith("III") ? 3 : product.label().endsWith("IV") ? 4 : 1;
-        } else if (product.label().contains("宝藏")) {
+            enchantmentLevel = product.label().endsWith("second_wind_iii") ? 3 : product.label().endsWith("second_wind_iv") ? 4 : 1;
+        } else if (product.label().equals("gui.enchantment_resistance.ritual.treasure_enchantment")) {
             // 最高档宝藏：不含护符，二次呼吸出满级 V，其余宝藏 1 级
             List<String> pool = new ArrayList<>();
             for (String id : TREASURE) {
@@ -1176,7 +1196,7 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
         return switch (kind) {
             case "apple" -> RitualType.ProductOption.goldenApple();
             case "book" -> RitualType.ProductOption.knowledgeBook();
-            default -> RitualType.ProductOption.enchant("附魔书", level, level);
+            default -> RitualType.ProductOption.enchant("gui.enchantment_resistance.ritual.enchanted_book", level, level);
         };
     }
 

@@ -146,7 +146,7 @@ public final class RitualFailureCheck {
         for (RitualFailure.Kind kind : RitualFailure.Kind.values()) {
             String line = RitualFailure.villagerLine(kind);
             require(!line.isEmpty(), kind + " 没有台词");
-            require(line.startsWith("很抱歉，仪式失败了"), kind + " 台词前缀不统一");
+            require(line.startsWith("gui.enchantment_resistance.ritual.failure."), kind + " 台词前缀不统一");
         }
         require(!RitualFailure.villagerLine(RitualFailure.Kind.NOTHING)
                         .equals(RitualFailure.villagerLine(RitualFailure.Kind.DEVIATION)),

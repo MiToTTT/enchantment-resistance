@@ -55,8 +55,7 @@ public class KnowledgeBookItem extends Item {
 
         KnowledgeData data = dataOf(stack);
         if (data.errorLevel() > 0) {
-            tooltip.accept(Component.translatable("item.enchantment_resistance.knowledge_book.error",
-                            "！".repeat(data.errorLevel()))
+            tooltip.accept(Component.translatable("item.enchantment_resistance.knowledge_book.error_knowledge").append("！".repeat(data.errorLevel()))
                     .withStyle(ChatFormatting.RED));
         }
         for (String id : data.boosts()) {

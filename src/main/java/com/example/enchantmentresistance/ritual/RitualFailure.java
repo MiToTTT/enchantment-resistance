@@ -61,10 +61,10 @@ public final class RitualFailure {
     /** 失败后村民在玩家回到村子时说的话；按产出分三种。 */
     public static String villagerLine(Kind kind) {
         return switch (kind) {
-            case NOTHING -> "很抱歉，仪式失败了……我们什么也没保住";
-            case DEVIATION -> "很抱歉，仪式失败了……我们也不知道这结果是个什么东西";
+            case NOTHING -> "gui.enchantment_resistance.ritual.failure.nothing";
+            case DEVIATION -> "gui.enchantment_resistance.ritual.failure.deviation";
             case CURSED_BOOK, CURSED_ITEM ->
-                    "很抱歉，仪式失败了……这东西我们不敢碰，你自己看吧";
+                    "gui.enchantment_resistance.ritual.failure.cursed";
         };
     }
 
