@@ -342,6 +342,10 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        com.example.enchantmentresistance.EnchantmentResistance.LOGGER.info(
+                "EnchantTableScreen.mouseClicked button={} gameMode={} x={} y={} left={} top={}",
+                event.button(), this.minecraft != null && this.minecraft.gameMode != null,
+                event.x(), event.y(), this.leftPos, this.topPos);
         if (event.button() == 0 && this.minecraft != null && this.minecraft.gameMode != null) {
             double mouseX = event.x();
             double mouseY = event.y();

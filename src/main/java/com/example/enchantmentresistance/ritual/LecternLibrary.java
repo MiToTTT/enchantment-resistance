@@ -33,4 +33,7 @@ public interface LecternLibrary {
 
     /** 调试：直接把图书馆知识等级设成 level（1–5）。 */
     void enchantmentResistance$setKnowledge(ServerLevel level, BlockPos pos, int knowledgeLevel);
+
+    /** Debug: rewind this library's timer by days to simulate accumulation. */
+    void enchantmentResistance$skipDays(ServerLevel level, BlockPos pos, int days);
 }

@@ -189,6 +189,15 @@ public abstract class LecternBlockEntityMixin implements LecternLibrary, Lectern
     }
 
     @Override
+    public void enchantmentResistance$skipDays(ServerLevel level, BlockPos pos, int days) {
+        this.enchantmentResistance$library.lastTick -= (long) days * CommissionBoard.DAY_TICKS;
+        this.enchantmentResistance$tickAndSync(level, pos);
+        BlockEntity self = (BlockEntity) (Object) this;
+        self.setChanged();
+        level.sendBlockUpdated(pos, self.getBlockState(), self.getBlockState(), 3);
+    }
+
+    @Override
     public void enchantmentResistance$setKnowledge(ServerLevel level, BlockPos pos, int knowledgeLevel) {
         this.enchantmentResistance$library.level = Math.max(1, Math.min(5, knowledgeLevel));
         this.enchantmentResistance$library.scaleOverride = this.enchantmentResistance$library.level;

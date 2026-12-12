@@ -416,7 +416,11 @@ public class EnchantmentResistance implements ModInitializer {
 												com.mojang.brigadier.arguments.StringArgumentType.string())
 										.then(net.minecraft.commands.Commands.argument("level",
 														com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10))
-												.executes(EnchantmentResistance::debugGear))))));
+												.executes(EnchantmentResistance::debugGear))))
+						.then(net.minecraft.commands.Commands.literal("days")
+								.then(net.minecraft.commands.Commands.argument("days",
+												com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 1000))
+										.executes(EnchantmentResistance::debugDays)))));
 	}
 
 	/** /enchantmentresistance debug book <enchantment> <max>：给一本带突破词条的智识之书。 */
@@ -437,6 +441,37 @@ public class EnchantmentResistance implements ModInitializer {
 		context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
 				.literal("Gave a knowledge book with breakthrough: " + id + " -> " + max), false);
 		return 1;
+	}
+
+
+	/** /enchantmentresistance debug days <days>：把 16 格内的图书馆计时往回拨。 */
+	private static int debugDays(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> context) {
+		var player = context.getSource().getPlayer();
+		if (player == null) {
+			return 0;
+		}
+		int days = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(context, "days");
+		if (!(player.level() instanceof net.minecraft.server.level.ServerLevel server)) {
+			return 0;
+		}
+		int chunkX = player.blockPosition().getX() >> 4;
+		int chunkZ = player.blockPosition().getZ() >> 4;
+		int applied = 0;
+		for (int ox = -1; ox <= 1; ox++) {
+			for (int oz = -1; oz <= 1; oz++) {
+				for (var be : server.getChunk(chunkX + ox, chunkZ + oz).getBlockEntities().values()) {
+					if (be instanceof com.example.enchantmentresistance.ritual.LecternLibrary library
+							&& library.enchantmentResistance$registered()) {
+						library.enchantmentResistance$skipDays(server, be.getBlockPos(), days);
+						applied++;
+					}
+				}
+			}
+		}
+		int total = applied;
+		context.getSource().sendSuccess(() -> net.minecraft.network.chat.Component
+				.literal("Skipped " + days + " day(s) on " + total + " library(ies)"), false);
+		return applied > 0 ? 1 : 0;
 	}
 
 	/** /enchantmentresistance debug gear <enchantment> <level>：给一把带指定附魔和「超越！」的钻石剑。 */
