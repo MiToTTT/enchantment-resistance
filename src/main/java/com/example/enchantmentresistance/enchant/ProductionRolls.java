@@ -63,16 +63,25 @@ public final class ProductionRolls {
         if (line.isEmpty()) {
             return data;
         }
-        // 本书分管的每种附魔各自独立 12%，一本最多一条
-        List<String> boosts = new java.util.ArrayList<>(data.boosts());
+        // 本书分管的每种附魔各自独立 12%，一本最多一条；无等级附魔（上限 1）没有 +1 这回事
+        List<String> leveled = new java.util.ArrayList<>();
         for (String id : line) {
+            if (vanillaMax.applyAsInt(id) > 1) {
+                leveled.add(id);
+            }
+        }
+        if (leveled.isEmpty()) {
+            return data;
+        }
+        List<String> boosts = new java.util.ArrayList<>(data.boosts());
+        for (String id : leveled) {
             if (!boosts.contains(id) && random.nextFloat() < 0.12F) {
                 boosts.add(id);
             }
         }
         // 变体书：至少一条 +1 保底
         if (isVariant(key) && boosts.isEmpty()) {
-            boosts.add(line.get(random.nextInt(line.size())));
+            boosts.add(leveled.get(random.nextInt(leveled.size())));
         }
         if (!boosts.equals(data.boosts())) {
             data = data.withBoosts(List.copyOf(boosts));
@@ -80,13 +89,10 @@ public final class ProductionRolls {
         // 变体书突破 75%，其余 5%
         float breakthroughChance = isVariant(key) ? 0.75F : 0.05F;
         if (random.nextFloat() < breakthroughChance) {
-            String id = line.get(random.nextInt(line.size()));
+            String id = leveled.get(random.nextInt(leveled.size()));
             int max = vanillaMax.applyAsInt(id);
-            // 无等级附魔（上限 1）没有「突破」这回事；突破上限随机 +1 或 +2（不显示）
-            if (max > 1) {
-                data = data.withBreakthroughs(List.of(
-                        new KnowledgeData.Breakthrough(id, max + 1 + random.nextInt(2))));
-            }
+            data = data.withBreakthroughs(List.of(
+                    new KnowledgeData.Breakthrough(id, max + 1 + random.nextInt(2))));
         }
         return data;
     }
