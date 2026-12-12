@@ -351,6 +351,7 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
         String bookName = sanitizeBoardText(Component.translatable("gui.enchantment_resistance.ritual.book").getString());
         result = result.replace("书本×", java.util.regex.Matcher.quoteReplacement(bookName) + "×");
         result = result.replaceAll("(?<!附魔)书×", java.util.regex.Matcher.quoteReplacement(bookName) + "×");
+        result = result.replaceAll("([a-z])([IVXLCDM]{1,4})(Enchanted Book)", "$1 $2 $3");
         return result;
     }
 

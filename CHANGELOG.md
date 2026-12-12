@@ -5,6 +5,13 @@
 从 0.1.3 起逐版记录；0.1.2 及以前属于 The-Demo 时期，不逐条补（见文末）。
 每个版本的 jar / zip 都在 `versions/Enchantment Resistance/_batches/<批次>/<版本>/` 留档。
 
+## 0.5.5 — 2026-12-12
+
+### 修复
+
+- 英文委托产物粘连成 `ProtectionIVEnchanted Book×1`：客户端在「小写字母 + 罗马数字 + Enchanted Book」之间补空格，现在是 `Protection IV Enchanted Book×1`。中文不受影响（「保护IV附魔书」保持原样）。
+- 英文状态行缩短为 `Not enough shelves` / `In progress · N h left` / `Accumulating N d N h`，不再被面板截成 `accumulation paus` 这种半截词。
+
 ## 0.5.4 — 2026-12-12
 
 ### 调整

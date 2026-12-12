@@ -116,7 +116,7 @@
   "gui.enchantment_resistance.board.no_records": "No ritual records yet",
   "gui.enchantment_resistance.board.pending_hours": "Commission in progress · %s hours remaining",
   "gui.enchantment_resistance.board.shelves_paused": "Not enough bookshelves; accumulation paused",
-  "gui.enchantment_resistance.board.accumulating": "Registered · Accumulating for %s days %s hours",
+  "gui.enchantment_resistance.board.accumulating": "Accumulating %s d %s h",
   "gui.enchantment_resistance.ritual.next_commission": "Next commission available",
   "gui.enchantment_resistance.ritual.cannot_redo": "Cannot Be Repeated",
   "gui.enchantment_resistance.ritual.too_expensive": "Too Expensive!",
@@ -187,5 +187,7 @@
   "gui.enchantment_resistance.ritual.book": "Book",
   "gui.enchantment_resistance.enchant.craft_busy": "Cannot switch pages while a book is being produced",
   "gui.enchantment_resistance.enchant.craft_take_output": "Take the finished book out first",
-  "gui.enchantment_resistance.enchant.error_rate": "Site error rate %s / 96"
+  "gui.enchantment_resistance.enchant.error_rate": "Site error rate %s / 96",
+  "gui.enchantment_resistance.board.paused": "Not enough shelves",
+  "gui.enchantment_resistance.board.pending": "In progress · %s h left"
 }
