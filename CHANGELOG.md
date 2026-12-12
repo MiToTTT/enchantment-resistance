@@ -5,6 +5,15 @@
 从 0.1.3 起逐版记录；0.1.2 及以前属于 The-Demo 时期，不逐条补（见文末）。
 每个版本的 jar / zip 都在 `versions/Enchantment Resistance/_batches/<批次>/<版本>/` 留档。
 
+## 0.4.6 — 2026-12-12
+
+### 修复
+
+- 委托板信息区改成按标签实际宽度排布：英文的 `Knowledge Level` / `Library Size` / `Status` 不再压到等级方块、进度条和状态文字上；状态文字按面板剩余宽度截断。
+- 英文下隐藏竖排的「仪式记录」四字（原来被截成 `R i t e`）。
+- 附魔台顶部提示宽度 132 → 124，不再压到右上角的切页按钮。
+- 切页按钮加诊断日志（客户端点击 / 服务端收到及状态），用来定位「点了没反应」。服务端日志确认收到 `id=30` 时状态是 `serverLevel=true craft=false producing=false outEmpty=true`。
+
 ## 0.4.5 — 2026-12-12
 
 ### 本地化

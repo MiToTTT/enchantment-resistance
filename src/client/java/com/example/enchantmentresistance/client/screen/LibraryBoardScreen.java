@@ -412,9 +412,11 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             return;
         }
 
-        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.knowledge_level"), left + 12, top + 40, INK, false);
+        Component levelLabel = boardComponent("gui.enchantment_resistance.board.knowledge_level");
+        extractor.text(this.font, levelLabel, left + 12, top + 40, INK, false);
+        int levelX = left + 12 + this.font.width(levelLabel) + 6;
         for (int i = 0; i < 5; i++) {
-            int px = left + 64 + i * 10;
+            int px = levelX + i * 10;
             boolean filled = i < state.level();
             extractor.fill(px, top + 41, px + 8, top + 49, filled ? ACCENT : 0x338C5A2B);
             extractor.fill(px, top + 41, px + 8, top + 42, BORDER);
@@ -423,29 +425,35 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
             extractor.fill(px + 7, top + 41, px + 8, top + 49, BORDER);
         }
         extractor.text(this.font, Component.literal(roman(state.level()) + " / V"),
-                left + 118, top + 40, INK, false);
+                levelX + 5 * 10 + 2, top + 40, INK, false);
 
         // 规模：分母是升到下一级需要的书架数
-        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.library_scale"), left + 12, top + 54, INK, false);
+        Component scaleLabel = boardComponent("gui.enchantment_resistance.board.library_scale");
+        extractor.text(this.font, scaleLabel, left + 12, top + 54, INK, false);
         int threshold = state.level() >= 5
                 ? LibraryScale.THRESHOLDS[LibraryScale.THRESHOLDS.length - 1]
                 : LibraryScale.THRESHOLDS[Math.min(state.level(), LibraryScale.THRESHOLDS.length - 1)];
-        int barLeft = left + 64;
-        extractor.fill(barLeft, top + 55, barLeft + 110, top + 63, 0x338C5A2B);
-        int filled = Math.min(110, threshold <= 0 ? 110 : state.shelves() * 110 / Math.max(1, threshold));
+        int barLeft = left + 12 + this.font.width(scaleLabel) + 6;
+        int barWidth = Math.max(40, 110 - Math.max(0, this.font.width(scaleLabel) - 48));
+        extractor.fill(barLeft, top + 55, barLeft + barWidth, top + 63, 0x338C5A2B);
+        int filled = Math.min(barWidth, threshold <= 0 ? barWidth : state.shelves() * barWidth / Math.max(1, threshold));
         if (filled > 0) {
             extractor.fill(barLeft, top + 55, barLeft + filled, top + 63, ACCENT);
         }
         extractor.text(this.font, Component.literal(state.shelves() + " / " + threshold),
-                left + 180, top + 54, INK, false);
+                barLeft + barWidth + 4, top + 54, INK, false);
 
         // 状态：一颗宝石
-        extractor.text(this.font, boardComponent("gui.enchantment_resistance.board.status"), left + 12, top + 68, INK, false);
+        Component statusLabel = boardComponent("gui.enchantment_resistance.board.status");
+        extractor.text(this.font, statusLabel, left + 12, top + 68, INK, false);
         boolean warning = !LibraryScale.supports(state.shelves(), state.level() + 1);
-        drawDiamond(extractor, left + 38, top + 72, 4, 0xFF5A4A2A);
-        drawDiamond(extractor, left + 38, top + 72, 3, warning ? BAD : GOOD);
-        extractor.text(this.font, Component.literal(boardText(statusLine(state))), left + 48, top + 68,
-                MUTED, false);
+        int iconX = left + 12 + this.font.width(statusLabel) + 8;
+        drawDiamond(extractor, iconX, top + 72, 4, 0xFF5A4A2A);
+        drawDiamond(extractor, iconX, top + 72, 3, warning ? BAD : GOOD);
+        int statusX = iconX + 10;
+        int statusMax = (left + 263) - statusX;
+        extractor.text(this.font, Component.literal(this.font.plainSubstrByWidth(
+                boardText(statusLine(state)), statusMax)), statusX, top + 68, MUTED, false);
 
         // 四条委托：左侧材料，右侧天气依赖
         for (int row = 0; row < 4; row++) {

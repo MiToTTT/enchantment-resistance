@@ -382,6 +382,10 @@ public class EnchantTableMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
+        com.example.enchantmentresistance.EnchantmentResistance.LOGGER.info(
+                "enchant-table button id={} serverLevel={} craft={} producing={} outEmpty={}",
+                id, this.serverLevel != null, this.craftMode(), this.productionActive(),
+                this.container.getItem(CRAFT_OUTPUT).isEmpty());
         if (this.serverLevel == null) {
             return false;
         }

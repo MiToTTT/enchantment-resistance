@@ -349,6 +349,8 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
             if (inside((int) mouseX, (int) mouseY,
                     this.leftPos + 141, this.topPos,
                     this.leftPos + 176, this.topPos + 16)) {
+                com.example.enchantmentresistance.EnchantmentResistance.LOGGER.info(
+                        "enchant-table client clicked mode button, containerId={}", this.menu.containerId);
                 this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId,
                         EnchantTableMenu.BUTTON_TOGGLE_CRAFT);
                 return true;
@@ -407,7 +409,7 @@ public class EnchantTableScreen extends AbstractContainerScreen<EnchantTableMenu
         if (overModeButton) {
             // 悬停提示占标题的位置，避免盖到右上角的「制书」按钮
             String hint = this.font.plainSubstrByWidth(
-                    Component.translatable("gui.enchantment_resistance.enchant.make_book_hint").getString(), 132);
+                    Component.translatable("gui.enchantment_resistance.enchant.make_book_hint").getString(), 124);
             extractor.text(this.font, Component.literal(hint), 8, 6, TEXT_MUTED, false);
         } else {
             extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TEXT, false);
