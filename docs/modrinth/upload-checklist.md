@@ -16,8 +16,8 @@
 | Environment | **两者皆需**（Both required）——注册了方块/物品/附魔/数据组件，两端必须都装，否则连接时注册表不一致 | — |
 | License | `LGPL-3.0-only` | 需要源码链接（仓库建好后填） |
 | Icon | [icon-512.png](icon-512.png)（512×512，37 KB） | 已生成 |
-| Source link | 工程目前没有 git 仓库 —— 没有也能发布，但强烈建议先传 GitHub | **待补** |
-| Issues link | 同上，可先留空 | 待补 |
+| Source link | `https://github.com/MiToTTT/enchantment-resistance` | 已公开 |
+| Issues link | `https://github.com/MiToTTT/enchantment-resistance/issues` | 已公开 |
 | Gallery | 至少 3 张游戏内截图：附魔台（两格书槽 + 词条）、图书馆委托板、仪式结果 / 成就页 | **待补** |
 
 截图建议尺寸 1920×1080 或 1280×720，Modrinth 会自己压。
