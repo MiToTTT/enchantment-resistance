@@ -337,16 +337,20 @@ public class LibraryBoardScreen extends AbstractContainerScreen<BoardMenu> {
                 {"·失败", "gui.enchantment_resistance.ritual.failed_suffix"}
         };
         String result = text;
+        // 1) 旧存档里的中文标签先换成当前语言
+        for (String[] label : labels) {
+            result = result.replace(label[0], sanitizeBoardText(Component.translatable(label[1]).getString()));
+        }
+        // 2) key 形式的标签
         for (String[] label : labels) {
             result = result.replace(label[1], sanitizeBoardText(Component.translatable(label[1]).getString()));
         }
         result = result.replace("gui.enchantment_resistance.ritual.enchanted_golden_apple", sanitizeBoardText(
                 Component.translatable("gui.enchantment_resistance.ritual.enchanted_golden_apple").getString()));
+        // 3) 裸「书×」：只处理不是「附魔书」的普通书，否则会把「附魔书×1」换成「附魔书本×1」
         String bookName = sanitizeBoardText(Component.translatable("gui.enchantment_resistance.ritual.book").getString());
-        result = result.replace("书本×", bookName + "×").replace("书×", bookName + "×");
-        for (String[] label : labels) {
-            result = result.replace(label[0], sanitizeBoardText(Component.translatable(label[1]).getString()));
-        }
+        result = result.replace("书本×", java.util.regex.Matcher.quoteReplacement(bookName) + "×");
+        result = result.replaceAll("(?<!附魔)书×", java.util.regex.Matcher.quoteReplacement(bookName) + "×");
         return result;
     }
 
