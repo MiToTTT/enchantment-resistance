@@ -4,7 +4,7 @@
 
 | 文件 | 内容 | 尺寸 | 版本状态 | Gallery 可用 |
 | --- | --- | --- | --- | --- |
-| `01-commission-board-055.png` | 委托板，`Protection IV Enchanted Book` | 742×325 | ✅ 0.5.5 | ✅ 可用 |
+| `01-commission-board.png` | 委托板，`Protection IV Enchanted Book` | 742×325 | ✅ 0.5.5 | ✅ 可用 |
 | `02-commission-board-old.png` | 旧版委托板（`ProtectionIV` 粘连、Status 旧文案） | 728×337 | ❌ 0.5.1 前 | ❌ |
 | `03-commission-board-old2.png` | 更旧的委托板 | 707×337 | ❌ | ❌ |
 | `04-enchanting-table-insert.png` | 附魔台顶部提示（Insert a book…） | 573×165 | 旧 | ⚠️ 太窄 |

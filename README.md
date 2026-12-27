@@ -35,7 +35,7 @@
 
 - `CHANGELOG.md`：各版本新增 / 修复 / 调整
 - `docs/HANDOFF.md`：环境、数据来源、已实现内容、未验证清单、已知假设
-- `docs/OPTIMIZATION-NOTES-0.1.3.md`：0.1.3 的源码调整、静态核对与构建限制
+- `docs/optimization-notes.md`：0.1.3 的源码调整、静态核对与构建限制
 - `docs/guidebook-intro-en.txt`：向导书引言的英文版留档
 
 ## 目录

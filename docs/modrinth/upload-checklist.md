@@ -32,7 +32,7 @@
 | Loaders | `Fabric` |
 | Game versions | `26.3` |
 | Dependencies | `Fabric API`（required）；`Fabric Loader` 由加载器字段表达 |
-| Changelog | [changelog-0.5.5.md](changelog-0.5.5.md) |
+| Changelog | [changelog.md](changelog.md) |
 
 上传文件：
 
@@ -54,7 +54,7 @@
 ```
 docs\modrinth\description.md        英文正文（Markdown）
 docs\modrinth\description.zh.md     中文正文（Markdown）
-docs\modrinth\changelog-0.5.5.md    版本更新日志
+docs\modrinth\changelog.md    版本更新日志
 docs\modrinth\icon-512.png          512×512 图标
 build\libs\enchantment_resistance-0.5.5.jar          主文件
 build\libs\enchantment_resistance-0.5.5-sources.jar  附加文件

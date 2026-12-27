@@ -1,4 +1,10 @@
-# 0.5.5
+# 0.5.6
+
+## New
+
+- Chiseled bookshelf automation: the enchanting table takes a plain book from the adjacent chiseled bookshelf (east → south → west → north) and starts crafting by itself; the finished book goes back into the first free shelf slot. Only plain books are taken; products stay in the output slot if the shelves are full.
+
+## 0.5.5
 
 ## Fixes
 
