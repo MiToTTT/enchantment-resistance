@@ -238,6 +238,7 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
             this.enchantmentResistance$syncBookVisual(level, pos);
         }
         if (this.enchantmentResistance$product.isEmpty()) {
+            this.enchantmentResistance$tryAutoCraft(level, pos);
             return;
         }
         // 每 20 个真实游戏 tick 检查一次附近有没有图书管理员/牧师。
@@ -338,6 +339,7 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
                         KnowledgeBookItem.setData(stack, data);
                     }
                     this.enchantmentResistance$container.setItem(5, stack);
+                    this.enchantmentResistance$pushToShelf(level, pos);
                     level.playSound(null, pos, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
                             net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.2F);
                     this.enchantmentResistance$product = "";
@@ -353,6 +355,75 @@ public abstract class EnchantingTableBlockEntityMixin implements EnchantTableSto
         }
         if (level.getGameTime() % 20L == 0L) {
             ((BlockEntity) (Object) this).setChanged();
+        }
+    }
+
+    /**
+     * 自动制书：东 → 南 → 西 → 北，只看紧贴附魔台正东/正南/正西/正北的雕纹书架。
+     * 从第一个有普通书的书架取一本放进输入槽，直接用当前群系的产物开始生产。
+     */
+    @Unique
+    private void enchantmentResistance$tryAutoCraft(ServerLevel level, BlockPos pos) {
+        if (level.getGameTime() % 20L != 0L) {
+            return;
+        }
+        if (!this.enchantmentResistance$container.getItem(4).isEmpty()
+                || !this.enchantmentResistance$container.getItem(5).isEmpty()) {
+            return;
+        }
+        String key = com.example.enchantmentresistance.enchant.BiomeBooks.keyFor(level, pos);
+        if (key == null || key.isEmpty()) {
+            return;
+        }
+        for (net.minecraft.core.Direction direction : new net.minecraft.core.Direction[]{
+                net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.SOUTH,
+                net.minecraft.core.Direction.WEST, net.minecraft.core.Direction.NORTH}) {
+            if (!(level.getBlockEntity(pos.relative(direction))
+                    instanceof net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity shelf)) {
+                continue;
+            }
+            for (int slot = 0; slot < shelf.getContainerSize(); slot++) {
+                ItemStack stack = shelf.getItem(slot);
+                if (!stack.is(net.minecraft.world.item.Items.BOOK)) {
+                    continue;
+                }
+                ItemStack one = stack.copyWithCount(1);
+                stack.shrink(1);
+                shelf.setChanged();
+                this.enchantmentResistance$container.setItem(4, one);
+                int total = level.dimension().equals(Level.NETHER) || level.dimension().equals(Level.END)
+                        ? 72000 : 36000;
+                this.enchantmentResistance$start(level, pos, key, total);
+                ((BlockEntity) (Object) this).setChanged();
+                return;
+            }
+        }
+    }
+
+    /** 把输出槽里的成品塞回东→南→西→北的第一个空书架槽；放不下就留在输出槽。 */
+    @Unique
+    private void enchantmentResistance$pushToShelf(ServerLevel level, BlockPos pos) {
+        ItemStack out = this.enchantmentResistance$container.getItem(5);
+        if (out.isEmpty()) {
+            return;
+        }
+        for (net.minecraft.core.Direction direction : new net.minecraft.core.Direction[]{
+                net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.SOUTH,
+                net.minecraft.core.Direction.WEST, net.minecraft.core.Direction.NORTH}) {
+            if (!(level.getBlockEntity(pos.relative(direction))
+                    instanceof net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity shelf)) {
+                continue;
+            }
+            for (int slot = 0; slot < shelf.getContainerSize(); slot++) {
+                if (!shelf.getItem(slot).isEmpty()) {
+                    continue;
+                }
+                shelf.setItem(slot, out.copy());
+                shelf.setChanged();
+                this.enchantmentResistance$container.setItem(5, ItemStack.EMPTY);
+                ((BlockEntity) (Object) this).setChanged();
+                return;
+            }
         }
     }
 
