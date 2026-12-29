@@ -29,6 +29,7 @@ Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds ench
 - Advancement tree and a written guidebook (in-game item)
 - Enchanting table recipe changed: no book needed, just obsidian and diamonds
 - A handful of custom enchantments beyond vanilla (Amulet, Second Wind, Gladiator, Void's Protection, Snow Walker, Deep Sea Strider, and more)
+- Light automation, hands free: the enchanting table takes plain books from the adjacent chiseled bookshelves (east → south → west → north) and returns the finished books to the first free slot
 
 ## Requirements
 
