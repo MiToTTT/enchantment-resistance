@@ -2,8 +2,7 @@
 
 ## New
 
-- Chiseled bookshelf automation: the enchanting table takes a plain book from the adjacent chiseled bookshelf (east → south → west → north) and starts crafting by itself; the finished book goes back into the first free shelf slot. Only plain books are taken; products stay in the output slot if the shelves are full.
-- 添加了附魔台在进行制书时可以从相邻的雕纹书架中自动拿取白板书以开始制书并放回成品的功能
+- Added the ability for the enchanting table to automatically take plain books from adjacent chiseled bookshelves to start crafting, and to put the finished book back.
 
 ## 0.5.5
 
