@@ -1,5 +1,7 @@
 Enchanting shouldn't be a slot machine. **Enchantment Resistance** rebuilds enchanting as a slow, knowledge-driven process: you collect esoteric books, build libraries, take on village commissions, and run rituals — instead of camping a librarian.
 
+**Why we made it.** Enchantment Resistance was made for two reasons: to bind enchanting more closely to the world and to exploration, and out of dissatisfaction with the official balance patches. It's for people who want to actively add difficulty and a sense of interaction to the game.
+
 ## How it plays
 
 **Knowledge comes first.** The enchanting table no longer offers enchantments out of thin air. You feed it knowledge books through its two book slots. Each book carries a set of enchantment lines, and may also carry:
